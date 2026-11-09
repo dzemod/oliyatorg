@@ -137,12 +137,10 @@
            photo. The three tabs (Nature / People / Quality) switch the photo and the text under them (main.js). -->
       <!-- About texts: from brief.txt (ESG, double pressing without solvents, quality at every stage, community support) -->
       <section class="panel about" id="about" data-tone="surface" aria-labelledby="about-title">
-        <!-- one photo per tab, stacked (crossfade, no layout shift): the field (Nature), seeds in hands (People), oil (Quality) -->
+        <!-- one photo per tab, stacked (crossfade, no layout shift): the client's tree in the mist (Nature), seeds in hands (People), oil (Quality) -->
         <figure class="about__photo" data-reveal>
-          <picture>
-            <source type="image/webp" sizes="(min-width: 1024px) 125vh, 100vw" srcset="assets/img/about-main-800.webp 800w, assets/img/about-main-1400.webp 1400w, assets/img/about-main-2400.webp 2400w">
-            <img class="is-active" data-about-img="0" src="assets/img/about-main-1400.jpg" sizes="(min-width: 1024px) 125vh, 100vw" srcset="assets/img/about-main-800.jpg 800w, assets/img/about-main-1400.jpg 1400w, assets/img/about-main-2400.jpg 2400w" alt="Соняшникове поле на заході сонця" data-i18n-attr="alt:alt.sunset" width="1400" height="1045" loading="lazy" decoding="async">
-          </picture>
+          <!-- TODO: original high-resolution photo from client -->
+          <img class="is-active" data-about-img="0" style="--pos: 50% 0%" src="assets/img/tree-fog-1024.webp" srcset="assets/img/tree-fog-480.webp 480w, assets/img/tree-fog-800.webp 800w, assets/img/tree-fog-1024.webp 1024w" sizes="(min-width: 1024px) 45vw, 100vw" alt="Дерево в ранковому тумані, крізь гілки пробивається сонце" data-i18n-attr="alt:alt.treeFog" width="1024" height="1279" loading="lazy" decoding="async">
           <img data-about-img="1" src="assets/img/about-people-1200.webp" srcset="assets/img/about-people-600.webp 600w, assets/img/about-people-1200.webp 1200w" sizes="(min-width: 1024px) 45vw, 100vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
           <img data-about-img="2" src="assets/img/about-quality-1200.webp" srcset="assets/img/about-quality-600.webp 600w, assets/img/about-quality-1200.webp 1200w" sizes="(min-width: 1024px) 45vw, 100vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
         </figure>
@@ -318,7 +316,7 @@
 
       <!-- 6. ESG — label and heading, then five rows, all open (photo 16:9 · line icon + title, text). The texts are the
            brief's ESG block (point 13), split into five rows; the rows rise in one after another (main.js, data-stagger).
-           Photos: generated (tools/generate_image.mjs), no real plant. -->
+           Photos: generated (tools/generate_image.mjs), no real plant; the last two rows are the client's own. -->
       <section class="panel esg" id="esg" data-tone="gold" aria-labelledby="esg-title">
         <header class="esg__head">
           <p class="eyebrow" data-reveal><span data-i18n="esg.eyebrow">ESG</span></p>
@@ -356,8 +354,9 @@
             </div>
           </li>
           <li class="esg-row">
-            <figure class="esg-row__media" aria-hidden="true">
-              <img src="assets/img/esg-island-800.webp" srcset="assets/img/esg-island-800.webp 800w, assets/img/esg-island-1600.webp 1600w" sizes="(min-width: 1024px) 22vw, 100vw" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+            <!-- TODO: original high-resolution photo from client -->
+            <figure class="esg-row__media">
+              <img style="--pos: 50% 29%" src="assets/img/field-sunset-800.webp" srcset="assets/img/field-sunset-480.webp 480w, assets/img/field-sunset-800.webp 800w, assets/img/field-sunset-1066.webp 1066w" sizes="(min-width: 1024px) 22vw, 100vw" alt="Поля й пагорби на заході сонця" data-i18n-attr="alt:alt.fieldSunset" width="1066" height="1280" loading="lazy" decoding="async">
             </figure>
             <div class="esg-row__content">
               <h3 class="esg-row__title"><span class="esg-row__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3 6.5 16h7l-1 9 9-13h-7l1-9Z"/></svg></span><span class="esg-row__label" data-i18n="esg.r3.title">Енергетичний острів</span></h3>
@@ -365,8 +364,9 @@
             </div>
           </li>
           <li class="esg-row">
-            <figure class="esg-row__media" aria-hidden="true">
-              <img src="assets/img/esg-community-800.webp" srcset="assets/img/esg-community-800.webp 800w, assets/img/esg-community-1600.webp 1600w" sizes="(min-width: 1024px) 22vw, 100vw" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+            <!-- TODO: original high-resolution photo from client -->
+            <figure class="esg-row__media">
+              <img style="--pos: 50% 80%" src="assets/img/haystack-river-800.webp" srcset="assets/img/haystack-river-480.webp 480w, assets/img/haystack-river-800.webp 800w, assets/img/haystack-river-1024.webp 1024w" sizes="(min-width: 1024px) 22vw, 100vw" alt="Стіг сіна на березі широкої річки з острівцями" data-i18n-attr="alt:alt.haystackRiver" width="1024" height="1280" loading="lazy" decoding="async">
             </figure>
             <div class="esg-row__content">
               <h3 class="esg-row__title"><span class="esg-row__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="9.5" r="3.5"/><path d="M3.5 23c0-4 2.9-6.5 6.5-6.5s6.5 2.5 6.5 6.5"/><circle cx="19.5" cy="10.5" r="3"/><path d="M18.5 16.6c3.4-.3 6 2 6 6.4"/></svg></span><span class="esg-row__label" data-i18n="esg.r4.title">Соціальна відповідальність</span></h3>

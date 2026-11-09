@@ -6,6 +6,7 @@
 // Photos  images/<name>.jpg  ->  site/assets/img/<name>-{800,1400,2400}.{webp,jpg}
 //         (portrait photos: 700/1200/1800). Double extensions like .jpg.jpg are handled.
 // Cards   product photos listed in CARDS -> site/assets/img/<name>-card-{800,1400,2000}.{webp,jpg} (2:1)
+// Client  images/client-photos/<name>.JPG (see CLIENT) -> site/assets/img/<name>-<w>.webp, source width and below, never upscaled
 // Video   images/hero-video.mp4 -> site/assets/img/hero-1920.mp4 (< 4 MB) and hero-960.mp4 (light)
 // Poster  images/hero-poster.jpg if present, otherwise a frame from the video
 //         -> site/assets/img/hero-poster-{960,1920}.{webp,jpg}
@@ -151,6 +152,25 @@ async function poster(videoFile) {
     const img = sharp(src).resize({ width: w, withoutEnlargement: true });
     await img.clone().jpeg({ quality: 80, progressive: true, mozjpeg: true }).toFile(jpg);
     await img.clone().webp({ quality: 76 }).toFile(webp);
+  }
+}
+
+// The client's own photos: compressed sources, so the largest web size is the source width and nothing is upscaled.
+// Not graded: no site grade recipe exists and these already carry their own warm look.
+const CLIENT = {
+  'sunflower-cross-section': [640, 960, 1280],
+  'field-sunset': [480, 800, 1066],
+  'haystack-river': [480, 800, 1024],
+  'tree-fog': [480, 800, 1024],
+};
+for (const [name, widths] of Object.entries(CLIENT)) {
+  const src = path.join(SRC, 'client-photos', `${name}.JPG`);
+  if (!fs.existsSync(src)) continue;
+  for (const w of widths) {
+    const webp = path.join(OUT, `${name}-${w}.webp`);
+    if (fresh(webp)) continue;
+    await sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 82, smartSubsample: true }).toFile(webp);
+    console.log(`${name}-${w}: webp ${kb(webp)}`);
   }
 }
 

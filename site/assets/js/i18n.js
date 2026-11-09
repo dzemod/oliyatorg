@@ -283,7 +283,10 @@ window.I18N = {
     'footer.copy': 'Oliyatorg. All rights reserved',
 
 
-    'alt.sunset': 'Sunflower field at sunset',
+    'alt.treeFog': 'A tree in the morning mist with the sun shining through its branches',
+    'alt.fieldSunset': 'Fields and hills at sunset',
+    'alt.haystackRiver': 'A haystack on the bank of a wide river with small islands',
+    'alt.sunflowerCut': 'Cross-section of a sunflower head with its seeds on a dark background',
     'alt.nature': 'Close-up of a sunflower head with dew drops',
     'alt.people': 'Hands in work gloves holding sunflower seeds',
     'alt.quality': 'Sunflower oil being poured into a glass vessel',

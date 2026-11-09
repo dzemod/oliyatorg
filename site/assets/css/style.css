@@ -296,7 +296,7 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 .esg-row:first-child { padding-top: 0; }
 .esg-row + .esg-row::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); }
 .esg-row__media { aspect-ratio: 16 / 9; overflow: hidden; }
-.esg-row__media img { width: 100%; height: 100%; object-fit: cover; }
+.esg-row__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
 /* the 24px line icon inline before the title (16px apart), on the title's first 26px line */
 .esg-row__title { display: flex; align-items: flex-start; gap: 16px; margin-top: 20px; font: 500 20px/1.3 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
 .esg-row__icon { flex: none; margin-top: 1px; color: var(--fg); }
@@ -1341,7 +1341,7 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
    text's bottom on the photo's bottom line; phones and tablets: under the button. main.js drives them.
    ========================================================================= */
 .about__photo { position: relative; }
-.about__photo img { position: absolute; inset: 0; transition: opacity .5s ease; }
+.about__photo img { position: absolute; inset: 0; object-position: var(--pos, 50% 50%); transition: opacity .5s ease; }
 .about__photo img:not(.is-active) { opacity: 0; }
 
 .about-tabs { --tabs: 3; position: relative; width: 100%; margin-top: 40px; }
@@ -1526,6 +1526,11 @@ html.fade .panel.spread:not(.in) .rv { opacity: 0; transform: translateY(24px); 
   .spec-cols__note { margin-top: 10px; }
   .spec-cols:not(:has(.spec-col__title)) .spec-col + .spec-col .spec__row:first-child { border-top: 0; }
 }
+
+/* The production hero: the client's sunflower on black. Shown whole (contain), and 'lighten' turns its black (always
+   darker than the panel colour) into exactly the hero's navy, so the photo has no visible edge. */
+.pp-hero .pr-hero__media { isolation: isolate; background: var(--bg); }
+.pp-hero .pr-hero__media img { object-fit: contain; object-position: 50% 50%; mix-blend-mode: lighten; }
 
 /* =========================================================================
    Production page (production.html) — vertical on every screen. The hero is the products page hero (.pp-hero);
