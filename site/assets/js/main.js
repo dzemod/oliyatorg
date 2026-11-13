@@ -666,13 +666,9 @@
     go(0);
   }
 
-  /* ---------- Certificates: language-specific files + lightbox ---------- */
-  // A certificate that exists in two languages (Halal) carries its English files in data-*-en: the thumbnail, the
-  // large image and the PDF follow the site language.
-  const certFile = (el, k) => (lang === 'en' && el.dataset[k + 'En']) || el.dataset[k];
-  const certThumbs = () => $$('[data-srcset-en]').forEach(el => { $('img', el).srcset = lang === 'en' ? el.dataset.srcsetEn : el.dataset.srcsetUk; });
-  certThumbs();
-  document.addEventListener('langchange', certThumbs);
+  /* ---------- Certificates: lightbox ----------
+     Every certificate is its own card with one file (a certificate in two languages, e.g. Halal or Kosher, is two
+     cards), so the files never depend on the site language. */
 
   const lightbox = $('#cert-lightbox');
   if (lightbox && lightbox.showModal) {
@@ -684,10 +680,10 @@
       const el = certs[k], name = $('.cert__title', el).textContent;
       img.classList.remove('is-ready');
       img.onload = () => img.classList.add('is-ready');
-      img.src = certFile(el, 'large');
+      img.src = el.dataset.large;
       img.alt = name;
       title.textContent = name;
-      pdf.href = certFile(el, 'pdf');
+      pdf.href = el.dataset.pdf;
     };
     certs.forEach((el, i) => el.addEventListener('click', () => { show(i); lightbox.showModal(); root.classList.add('modal-open'); }));
     $$('[data-lightbox-step]', lightbox).forEach(b => b.addEventListener('click', () => show(k + +b.dataset.lightboxStep)));

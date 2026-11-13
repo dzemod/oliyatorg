@@ -252,7 +252,7 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 .hero__title .line { display: block; overflow: hidden; padding-bottom: .04em; }
 .hero__title .line > * { display: inline-block; white-space: nowrap; }   /* each phrase on one line: no lone word */
 .hero__title em { color: var(--accent); }
-.hero__lead { max-width: 30em; margin-bottom: 28px; font-size: 16px; line-height: 1.6; color: var(--text); }   /* full text colour: readable over any video frame */
+.hero__lead { max-width: 30em; margin-bottom: 28px; font-size: 16px; line-height: 1.6; color: var(--text); text-wrap: balance; }   /* full text colour: readable over any video frame */
 .hero__hint { display: none; }
 
 /* 2. About — after the Veltom reference: one large photo, then the text column (label, heading, short text,
@@ -337,6 +337,8 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 .cert-grid--home .cert__card { grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; }
 .cert-grid--home .cert__body { display: contents; }
 .cert-grid--home .cert__title { margin-top: 24px; }
+/* no clamping in the slider either: the language version ("(англійська версія)") must stay readable; the subgrid rows keep every card the same height */
+.cert-grid--home .cert__title, .cert-grid--home .cert__desc { -webkit-line-clamp: unset; }
 
 /* the head: label, heading, text, then the "all certificates" button on the same left line (tablets and desktop: the
    slider arrows after it). Phones: the controls under the cards — the two arrows, then the full-width button. */
@@ -920,6 +922,7 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 .contact-row a, .contact-row__cta { color: var(--fg); transition: color .2s ease; }
 .contact-row a:hover, .contact-row__cta:hover { color: var(--hover); }
 .contact-row__cta { display: inline-flex; align-items: center; gap: .3em; text-align: left; font: inherit; }
+.contact-row__phones { display: flex; flex-direction: column; align-items: flex-start; gap: .3em; }   /* two phone numbers: one under the other, same style */
 .contact-row__cta svg { flex: none; width: .62em; height: .62em; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform .3s var(--ease); }
 .contact-row__cta:hover svg { transform: translateX(.18em); }
 
@@ -1243,9 +1246,10 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
   html.is-x .track > .panel.certs {
     --certs-head: clamp(340px, 27vw, 520px);
     --cert-w: clamp(260px, calc(var(--panel-h) * .42), 400px);
+    --cert-n: 10;   /* the number of certificate cards in the home slider */
     --certs-gap: clamp(48px, 5vw, 96px);
     display: grid; grid-template-columns: var(--certs-head) auto; grid-template-rows: minmax(0, 1fr); column-gap: var(--certs-gap);
-    width: calc(2 * var(--pad) + var(--certs-head) + var(--certs-gap) + 5 * var(--cert-w) + 4 * 24px);
+    width: calc(2 * var(--pad) + var(--certs-head) + var(--certs-gap) + var(--cert-n) * var(--cert-w) + (var(--cert-n) - 1) * 24px);
   }
   html.is-x .certs .certs__head { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
   /* the button on the left line and on the bottom line, level with the cards' bottom */

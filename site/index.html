@@ -120,7 +120,7 @@
             <span class="line"><span data-i18n="hero.l2">Відповідальне виробництво.</span></span>
             <span class="line"><em data-i18n="hero.l3">Виняткова якість.</em></span>
           </h1>
-          <p class="hero__lead" data-hero data-i18n="hero.lead">Оліяторг — український виробник і експортер соняшникової олії подвійного пресування</p>
+          <p class="hero__lead" data-hero data-i18n="hero.lead">Оліяторг — український виробник і експортер соняшникової та ріпакової олії подвійного пресування</p>
           <a class="btn btn--light" href="#about" data-hero>
             <span data-i18n="hero.cta">Дізнатися більше</span>
             <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
@@ -420,7 +420,7 @@
 
       <!-- 8. CERTIFICATES — the head row like Production's: label, heading and one sentence from brief.txt (point 9) on the
            left; on the right, on the heading's bottom line, the slider arrows and the button to the certificates page.
-           Then a slider with all five certificates (tag, thumbnail, title, scope — from the certificates themselves,
+           Then a slider with all ten certificates (tag, thumbnail, title, scope — from the certificates themselves,
            assets/certificates/certificates.json): 4 cards visible on desktop, 2 on tablets, 1.15 on phones; one card per
            step; arrows, swipe / drag, ← → when focused (main.js). A click on a card opens the lightbox. -->
       <section class="panel certs" id="certificates" data-tone="base" aria-labelledby="certs-title">
@@ -484,12 +484,62 @@
               </button>
             </li>
             <li class="cert">
-              <button class="cert__card" type="button" data-cert data-large="assets/certificates/halal-uk-1600.webp" data-pdf="assets/certificates/halal-uk.pdf" data-large-en="assets/certificates/halal-en-1600.webp" data-pdf-en="assets/certificates/halal-en.pdf" data-srcset-en="assets/certificates/halal-en-600.webp 600w, assets/certificates/halal-en-1600.webp 1600w" data-srcset-uk="assets/certificates/halal-uk-600.webp 600w, assets/certificates/halal-uk-1600.webp 1600w">
+              <button class="cert__card" type="button" data-cert data-large="assets/certificates/halal-uk-1600.webp" data-pdf="assets/certificates/halal-uk.pdf">
                 <span class="cert__tag" data-i18n="cert.halal.tag">Halal</span>
                 <span class="cert__media"><img src="assets/certificates/halal-uk-600.webp" srcset="assets/certificates/halal-uk-600.webp 600w, assets/certificates/halal-uk-1600.webp 1600w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 80vw" alt="" width="600" height="849" loading="lazy" decoding="async" draggable="false"></span>
                 <span class="cert__body">
-                  <span class="cert__title" data-i18n="cert.halal.title">Сертифікат «Халяль»</span>
+                  <span class="cert__title" data-i18n="cert.halalUk.title">Сертифікат Халяль (українська версія)</span>
                   <span class="cert__desc" data-i18n="cert.halal.desc">Олія та&nbsp;макуха без&nbsp;заборонених шаріатом речовин. Центр сертифікації «Халяль».</span>
+                </span>
+              </button>
+            </li>
+            <li class="cert">
+              <button class="cert__card" type="button" data-cert data-large="assets/certificates/halal-en-1600.webp" data-pdf="assets/certificates/halal-en.pdf">
+                <span class="cert__tag" data-i18n="cert.halal.tag">Halal</span>
+                <span class="cert__media"><img src="assets/certificates/halal-en-600.webp" srcset="assets/certificates/halal-en-600.webp 600w, assets/certificates/halal-en-1600.webp 1600w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 80vw" alt="" width="600" height="849" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="cert__body">
+                  <span class="cert__title" data-i18n="cert.halalEn.title">Сертифікат Халяль (англійська версія)</span>
+                  <span class="cert__desc" data-i18n="cert.halal.desc">Олія та&nbsp;макуха без&nbsp;заборонених шаріатом речовин. Центр сертифікації «Халяль».</span>
+                </span>
+              </button>
+            </li>
+            <li class="cert">
+              <button class="cert__card" type="button" data-cert data-large="assets/certificates/kosher-refined-uk-1600.webp" data-pdf="assets/certificates/kosher-refined-uk.pdf">
+                <span class="cert__tag" data-i18n="cert.kosher.tag">Kosher</span>
+                <span class="cert__media"><img src="assets/certificates/kosher-refined-uk-600.webp" srcset="assets/certificates/kosher-refined-uk-600.webp 600w, assets/certificates/kosher-refined-uk-1600.webp 1600w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 80vw" alt="" width="600" height="849" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="cert__body">
+                  <span class="cert__title" data-i18n="cert.kosherRefinedUk.title">Сертифікат Кошер: рафінована олія (українська версія)</span>
+                  <span class="cert__desc" data-i18n="cert.kosherRefined.desc">Рафінована соняшникова (зокрема органічна) та&nbsp;ріпакова олія. Видав Український комітет з&nbsp;кашруту.</span>
+                </span>
+              </button>
+            </li>
+            <li class="cert">
+              <button class="cert__card" type="button" data-cert data-large="assets/certificates/kosher-refined-en-1600.webp" data-pdf="assets/certificates/kosher-refined-en.pdf">
+                <span class="cert__tag" data-i18n="cert.kosher.tag">Kosher</span>
+                <span class="cert__media"><img src="assets/certificates/kosher-refined-en-600.webp" srcset="assets/certificates/kosher-refined-en-600.webp 600w, assets/certificates/kosher-refined-en-1600.webp 1600w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 80vw" alt="" width="600" height="849" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="cert__body">
+                  <span class="cert__title" data-i18n="cert.kosherRefinedEn.title">Сертифікат Кошер: рафінована олія (англійська версія)</span>
+                  <span class="cert__desc" data-i18n="cert.kosherRefined.desc">Рафінована соняшникова (зокрема органічна) та&nbsp;ріпакова олія. Видав Український комітет з&nbsp;кашруту.</span>
+                </span>
+              </button>
+            </li>
+            <li class="cert">
+              <button class="cert__card" type="button" data-cert data-large="assets/certificates/kosher-crude-uk-1600.webp" data-pdf="assets/certificates/kosher-crude-uk.pdf">
+                <span class="cert__tag" data-i18n="cert.kosher.tag">Kosher</span>
+                <span class="cert__media"><img src="assets/certificates/kosher-crude-uk-600.webp" srcset="assets/certificates/kosher-crude-uk-600.webp 600w, assets/certificates/kosher-crude-uk-1600.webp 1600w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 80vw" alt="" width="600" height="849" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="cert__body">
+                  <span class="cert__title" data-i18n="cert.kosherCrudeUk.title">Сертифікат Кошер: сира олія та&nbsp;макуха (українська версія)</span>
+                  <span class="cert__desc" data-i18n="cert.kosherCrude.desc">Сира соняшникова й&nbsp;ріпакова олія та&nbsp;макуха, зокрема органічні. Видав Український комітет з&nbsp;кашруту.</span>
+                </span>
+              </button>
+            </li>
+            <li class="cert">
+              <button class="cert__card" type="button" data-cert data-large="assets/certificates/kosher-crude-en-1600.webp" data-pdf="assets/certificates/kosher-crude-en.pdf">
+                <span class="cert__tag" data-i18n="cert.kosher.tag">Kosher</span>
+                <span class="cert__media"><img src="assets/certificates/kosher-crude-en-600.webp" srcset="assets/certificates/kosher-crude-en-600.webp 600w, assets/certificates/kosher-crude-en-1600.webp 1600w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 80vw" alt="" width="600" height="849" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="cert__body">
+                  <span class="cert__title" data-i18n="cert.kosherCrudeEn.title">Сертифікат Кошер: сира олія та&nbsp;макуха (англійська версія)</span>
+                  <span class="cert__desc" data-i18n="cert.kosherCrude.desc">Сира соняшникова й&nbsp;ріпакова олія та&nbsp;макуха, зокрема органічні. Видав Український комітет з&nbsp;кашруту.</span>
                 </span>
               </button>
             </li>
@@ -520,7 +570,7 @@
         <div class="contacts__side">
           <dl class="contact-rows">
             <div class="contact-row" data-reveal><dt data-i18n="contacts.address">Адреса</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB.+%D0%A1%D0%B8%D0%BC%D0%BE%D0%BD%D0%B0+%D0%9F%D0%B5%D1%82%D0%BB%D1%8E%D1%80%D0%B8%2C+5%2C+%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener" data-i18n="contacts.addressValue">Київ, вулиця Симона&nbsp;Петлюри,&nbsp;5</a></dd></div>
-            <div class="contact-row" data-reveal><dt data-i18n="contacts.phone">Телефон</dt><dd><a href="tel:+380442281197">+38&nbsp;044&nbsp;228&nbsp;11&nbsp;97</a></dd></div>
+            <div class="contact-row" data-reveal><dt data-i18n="contacts.phone">Телефон</dt><dd class="contact-row__phones"><a href="tel:+380504400089">+38&nbsp;050&nbsp;440&nbsp;00&nbsp;89</a><a href="tel:+380442281197">+38&nbsp;044&nbsp;228&nbsp;11&nbsp;97</a></dd></div>
             <div class="contact-row" data-reveal><dt>E-mail</dt><dd><a href="mailto:office@oliyatorg.ua">office@oliyatorg.ua</a></dd></div>
             <div class="contact-row" data-reveal><dt data-i18n="contacts.eyebrow">Співпраця</dt><dd><a class="contact-row__cta" href="contacts.html#form"><span data-i18n="contacts.partner">Стати партнером</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></dd></div>
           </dl>

@@ -6,7 +6,7 @@ window.I18N = {
   en: {
     'meta.title': 'Oliyatorg — sunflower oil from Ukraine',
     'meta.certsTitle': 'Certificates — Oliyatorg',
-    'meta.certsDesc': 'Oliyatorg certificates: ISO 22000, organic production (EU, USDA), GMP+, Halal.',
+    'meta.certsDesc': 'Oliyatorg certificates: ISO 22000, organic production (EU, USDA), GMP+, Halal, Kosher.',
     'meta.desc': 'Oliyatorg is a Ukrainian producer and exporter of sunflower oil. Natural processing, double pressing, ESG principles.',
     'meta.productsTitle': 'Products — Oliyatorg',
     'meta.productsDesc': 'Oliyatorg products: sunflower oil, sunflower and rapeseed cake, sunflower husk pellets and briquettes. Double pressing without chemical solvents.',
@@ -30,7 +30,7 @@ window.I18N = {
     'hero.l1': 'Natural processing.',
     'hero.l2': 'Responsible production.',
     'hero.l3': 'Exceptional quality.',
-    'hero.lead': 'Oliyatorg is a Ukrainian producer and exporter of double-pressed sunflower oil',
+    'hero.lead': 'Oliyatorg is a Ukrainian producer and exporter of double-pressed sunflower and rapeseed oil',
     'hero.cta': 'Learn more',
     'hero.hint': 'Scroll',
 
@@ -137,7 +137,7 @@ window.I18N = {
 
     // contacts.html
     'meta.ctTitle': 'Contacts — Oliyatorg',
-    'meta.ctDesc': 'Oliyatorg contacts: 5 Symona Petliury Street, Kyiv; phone +38 044 228 11 97; office@oliyatorg.ua. Write to us about cooperation.',
+    'meta.ctDesc': 'Oliyatorg contacts: 5 Symona Petliury Street, Kyiv; phones +38 050 440 00 89, +38 044 228 11 97; office@oliyatorg.ua. Write to us about cooperation.',
     'ct.lead': 'Send us a message and our manager will get back to you soon, in whatever way suits you best.',
     'ct.social': 'Social media',
     'ct.linkedin': 'Oliyatorg on LinkedIn',
@@ -277,8 +277,16 @@ window.I18N = {
     'cert.gmp.title': "GMP+ Feed Safety Assurance",
     'cert.gmp.desc': "Feed materials under the GMP+ Feed Safety Assurance Module&nbsp;2020. Issued by SGS.",
     'cert.halal.tag': "Halal",
-    'cert.halal.title': "Halal certificate",
+    'cert.halalUk.title': "Halal certificate (Ukrainian version)",
+    'cert.halalEn.title': "Halal certificate (English version)",
     'cert.halal.desc': "Oil and cake free of substances forbidden by Shariah. Certification Centre “Halal”.",
+    'cert.kosher.tag': "Kosher",
+    'cert.kosherRefinedUk.title': "Kosher certificate: refined oil (Ukrainian version)",
+    'cert.kosherRefinedEn.title': "Kosher certificate: refined oil (English version)",
+    'cert.kosherRefined.desc': "Refined sunflower (incl. organic) and rapeseed oil. Issued by the Kashruth Committee of Ukraine.",
+    'cert.kosherCrudeUk.title': "Kosher certificate: crude oil and&nbsp;cake (Ukrainian version)",
+    'cert.kosherCrudeEn.title': "Kosher certificate: crude oil and&nbsp;cake (English version)",
+    'cert.kosherCrude.desc': "Crude sunflower and rapeseed oil and cake, incl. organic. Issued by the Kashruth Committee of Ukraine.",
 
     'footer.copy': 'Oliyatorg. All rights reserved',
 
