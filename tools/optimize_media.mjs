@@ -57,7 +57,6 @@ async function photo(file, name) {
 const RATIO = 2;
 const FILL = .53;
 const CARDS = {
-  'product-oil-unrefined': [.1667, .932],
   'product-briquettes': [.42, .9],
   'product-cake': { box: [.139, .29, .80, .968], crop: .915, fill: .46 },   // grey strip on the right; whole down to ~0.92:1
 };
@@ -195,10 +194,76 @@ for (const [name, { src: file, crop: [top, bottom], widths }] of Object.entries(
 }
 if (process.argv.includes('--client-only')) process.exit(0);
 
+// One photo per oil (the client's own shots, 2400×1792, the same sage studio set as the cake and the briquettes).
+// box = [left, top, right, bottom] of the whole group (bottle, bowl, seeds, flowers / sunflower head), fractions of the source.
+// Each oil gets crops centred on the group, sized so the group stays whole in every box its slot takes (object-fit: cover):
+//   <name>-{800,1400,2000}            4:3, fill .80 — home cards (1.23–1.44:1) and the phone / tablet spreads (4:3)
+//   <name>-spread-{800,1400,2000}     0.85:1, fill .78 — the desktop product spreads (0.73–1.31:1)
+//   <name>-portrait-{700,1200,1800}   4:5, fill .86 — the desktop "coming soon" teaser (4:5)
+// The group is wider than a portrait box, so those crops add backdrop above / below: the edge rows repeated ('copy',
+// as the CARDS above), blurred so they don't show as stripes, with the photo feathered over them. Never upscaled: every width is below the crop's width in source pixels.
+// GRADE: the light grade that brings these to the cake / briquettes look (measured on the backdrop: ~12 % brighter,
+// a touch greener and warmer) — out = a × in + b per channel.
+const OILS = {
+  'sunflower-oil': { box: [.135, .21, .925, .925], crops: ['card', 'spread'] },
+  'rapeseed-oil': { box: [.135, .21, .89, .925], crops: ['card', 'spread'] },
+  'refined-oil': { box: [.135, .21, .92, .87], crops: ['card', 'portrait'] },
+};
+const OIL_CROPS = {
+  card: { suffix: '', ratio: 4 / 3, fill: .80, widths: [800, 1400, 2000] },
+  spread: { suffix: '-spread', ratio: .85, fill: .78, widths: [800, 1400, 2000] },
+  portrait: { suffix: '-portrait', ratio: .8, fill: .86, widths: [700, 1200, 1800] },
+};
+const GRADE = { a: [1.05, 1.02, .98], b: [10, 15, 10] };
+for (const [name, { box: [l, t, r, b], crops }] of Object.entries(OILS)) {
+  const src = path.join(SRC, `${name}.jpg`);
+  if (!fs.existsSync(src)) continue;
+  const { width: W, height: H } = await sharp(src).metadata();
+  for (const kind of crops) {
+    const { suffix, ratio, fill, widths } = OIL_CROPS[kind];
+    const cw = Math.round((r - l) * W / fill), ch = Math.round(cw / ratio);
+    // centred on the group; when the crop fits the source on an axis, it is moved inside it instead of extended
+    const place = (c, size, max) => { const s = Math.round(c - size / 2); return size <= max ? Math.min(Math.max(0, s), max - size) : s; };
+    const left = place((l + r) / 2 * W, cw, W), top = place((t + b) / 2 * H, ch, H);
+    const x0 = Math.max(0, left), y0 = Math.max(0, top);
+    const x1 = Math.min(W, left + cw), y1 = Math.min(H, top + ch);
+    const ext = { left: x0 - left, right: left + cw - x1, top: y0 - top, bottom: top + ch - y1 };
+    const rw = x1 - x0, rh = y1 - y0;
+    let buf = await sharp(src).rotate().extract({ left: x0, top: y0, width: rw, height: rh }).png().toBuffer();
+    if (Object.values(ext).some(v => v > 0)) {
+      // repeated edge rows show as stripes: blur the extended canvas, then lay the original over it with a feathered edge
+      const base = await sharp(buf).extend({ ...ext, extendWith: 'copy' }).blur(40).png().toBuffer();
+      const F = 160, alpha = Buffer.alloc(rw * rh);
+      for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
+        let a = 1;
+        if (ext.top) a = Math.min(a, y / F); if (ext.bottom) a = Math.min(a, (rh - 1 - y) / F);
+        if (ext.left) a = Math.min(a, x / F); if (ext.right) a = Math.min(a, (rw - 1 - x) / F);
+        alpha[y * rw + x] = Math.round(255 * Math.max(0, Math.min(1, a)));
+      }
+      const top = await sharp(buf).removeAlpha().joinChannel(alpha, { raw: { width: rw, height: rh, channels: 1 } }).png().toBuffer();
+      buf = await sharp(base).composite([{ input: top, left: ext.left, top: ext.top }]).png().toBuffer();
+    }
+    buf = await sharp(buf).linear(GRADE.a, GRADE.b).png().toBuffer();
+    for (const w of widths) {
+      const jpg = path.join(OUT, `${name}${suffix}-${w}.jpg`);
+      const webp = path.join(OUT, `${name}${suffix}-${w}.webp`);
+      if (fresh(jpg) && fresh(webp)) continue;
+      const img = sharp(buf).resize({ width: Math.min(w, cw), height: Math.round(Math.min(w, cw) / ratio), fit: 'cover' });
+      await img.clone().jpeg({ quality: 78, progressive: true, mozjpeg: true }).toFile(jpg);
+      await img.clone().webp({ quality: 74 }).toFile(webp);
+      console.log(`${name}${suffix}-${w}: jpg ${kb(jpg)}, webp ${kb(webp)}`);
+    }
+  }
+}
+
+// Sources kept in images/ whose web versions the site no longer uses (replaced by the OILS photos above).
+const RETIRED = ['product-oil-unrefined', 'product-oil-pouring'];
+
 const files = fs.readdirSync(SRC);
 for (const f of files) {
   const name = baseName(f);
   if (/^photo_d+_y$/.test(name)) continue;   // raw client exports: only the crops above are used
+  if (OILS[name] || RETIRED.includes(name)) continue;
   if (/\.(jpe?g|png)$/i.test(f) && name !== 'hero-poster') await photo(f, name);
   if (/\.(jpe?g|png)$/i.test(f) && CARDS[name]) await card(f, name);
   if (/\.(jpe?g|png)$/i.test(f) && SPREADS[name]) await cardFromBox(f, name, SPREADS[name], 'spread', 1, [800, 1400]);
