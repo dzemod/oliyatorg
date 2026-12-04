@@ -1436,11 +1436,12 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 .pp-jump a.pp-jump__soon { font-size: 13px; color: var(--text-muted); }
 .pp-jump a.pp-jump__soon::before { opacity: 1; }
 .pp-jump a.pp-jump__soon:hover, .pp-jump a.pp-jump__soon[aria-current] { color: var(--text); }
-/* tablets and up: two columns that share three rows (the group captions, then the first and the second product), so
-   the items of a row line up across the columns (subgrid); every item sits on its row's top line */
+/* tablets and up: two columns that share five rows (the group captions, then up to four products), so the items of a
+   row line up across the columns (subgrid); every item sits on its row's top line */
 @media (min-width: 640px) {
   .pp-jump { grid-template-columns: repeat(2, minmax(0, max-content)); grid-template-rows: repeat(4, auto); row-gap: 4px; }
-  .pp-jump__group { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-items: start; }
+  .pp-jump:has(.pp-jump__group) { grid-template-rows: repeat(5, auto); }
+  .pp-jump__group { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-items: start; }
   .pp-jump__group ul { display: contents; }
   .pp-jump__label { margin: 0; }
   .pp-jump a { align-items: flex-start; padding: 12px 0 5px; }
@@ -1705,9 +1706,9 @@ html.fade .panel.spread:not(.in) .rv { opacity: 0; transform: translateY(24px); 
   html.is-v .panel.page-foot { display: block; height: auto; min-height: 0; overflow: visible; padding: clamp(48px, 7vh, 80px) var(--pad) clamp(32px, 4vh, 48px); }
 }
 
-/* Refined oil — coming soon (products.html, after the oil spread): a block on --surface, no borders. Phones and tablets:
+/* Refined oil — coming soon (products.html, after the cake spread): a block on --surface, no borders. Phones and tablets:
    the photo 4:3 on top, then the label, heading (the shared heading one size smaller), text, the progress line and the
-   button. Desktop: the photo 4:5 on the left (as tall as one screen allows), the content on the right, centred against it. */
+   button. Desktop: the photo 4:5 on the right (.spread--flip; as tall as one screen allows), the content on the left, centred against it. */
 .panel.spread.soon, html.is-v .panel.spread.soon { padding-top: var(--pp-gap); padding-bottom: var(--pp-gap); }
 .soon__media { position: relative; }
 .soon__tag {
@@ -1738,11 +1739,12 @@ html.fade .panel.spread:not(.in) .rv { opacity: 0; transform: translateY(24px); 
 @media (prefers-reduced-motion: reduce) { .soon-steps__item.is-current::before { animation: none; } }
 
 @media (min-width: 1024px) {
-  /* the 4:5 photo on columns 1–5, never taller than the screen under the header (minus the block's padding) */
+  /* the 4:5 photo on columns 8–12 (.spread--flip), never taller than the screen under the header (minus the block's padding) */
   .spread.soon .soon__media {
     align-self: center; justify-self: start; width: min(100%, calc((100svh - var(--header-h) - 2 * var(--pp-gap)) * .8));
     aspect-ratio: 4 / 5;
   }
+  .spread--flip.soon .soon__media { justify-self: end; }   /* on the right: against the right margin */
   .spread.soon .soon__body { align-self: center; }
   .h2.soon__title { margin-top: 16px; font-size: clamp(36px, 3.4vw, 56px); }
   .soon-steps { margin-top: 40px; }

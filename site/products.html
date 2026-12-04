@@ -104,6 +104,7 @@
               <p class="caption pp-jump__label" data-i18n="pp.g1">Олія та макуха</p>
               <ul>
                 <li><a href="#oil" data-i18n="pp.p1.name">Соняшникова олія</a></li>
+                <li><a href="#rapeseed-oil" data-i18n="pp.p5.name">Ріпакова олія</a></li>
                 <li><a href="#cake" data-i18n="pp.p2.name">Макуха соняшникова, ріпакова</a></li>
                 <li><a class="pp-jump__soon" href="#refined-oil" data-i18n="pp.soon.link">Рафінована олія — незабаром</a></li>
               </ul>
@@ -124,7 +125,7 @@
         </figure>
       </section>
 
-      <!-- 2. PRODUCTS — four spreads: the 4:5 photo on 6 columns (left, right, left, right), the content on 5 columns,
+      <!-- 2. PRODUCTS — spreads in the hero list order: the 4:5 photo on 6 columns (alternating left / right), the content on 5 columns,
            centred against it. Texts: brief.txt (points 1 and 8) and the product pages of oliyatorg.ua (/produktsiya/…:
            podsolnechnoe-maslo, zhmyh, biotoplivo/granuly-…, biotoplivo/brikety-…); EN translated from them (the old site has
            no EN pages). Certificates only where the certificate's own scope names the product (assets/certificates/certificates.json).
@@ -170,30 +171,31 @@
         </div>
       </section>
 
-      <!-- 2.1a Refined oil — coming soon: the plant is building its own refinery (client's wording). The light oil photo (4:5) on
-           the left with a "coming soon" tag, the text and a three-step progress line (project — construction — launch) on the
-           right, on --surface. The button opens the contact form with "Мене цікавить: Рафінована олія." (data-product, main.js). -->
-      <section class="panel spread soon" id="refined-oil" data-tone="surface" aria-labelledby="soon-title">
-        <figure class="spread__media soon__media" data-reveal>
+      <!-- 2.1b Rapeseed oil — the scope of the ISO 22000 certificate (TÜV Thüringen / TIC): unrefined rapeseed oil; double
+           pressing without chemical solvents (the site's own facts). Photo: the home page "Олія ріпакова" card. -->
+      <!-- TODO: from client — further specifications of the rapeseed oil (quality parameters, certificates, packaging) -->
+      <section class="panel spread spread--flip" id="rapeseed-oil" data-tone="base" aria-labelledby="p5-title">
+        <figure class="spread__media" data-reveal>
           <picture>
-            <source media="(min-width: 1024px)" type="image/webp" sizes="35vw" srcset="assets/img/product-oil-refined-700.webp 700w, assets/img/product-oil-refined-1200.webp 1200w, assets/img/product-oil-refined-1800.webp 1800w">
-            <source media="(min-width: 1024px)" sizes="35vw" srcset="assets/img/product-oil-refined-700.jpg 700w, assets/img/product-oil-refined-1200.jpg 1200w, assets/img/product-oil-refined-1800.jpg 1800w">
-            <source type="image/webp" sizes="100vw" srcset="assets/img/product-oil-refined-card-800.webp 800w, assets/img/product-oil-refined-card-1400.webp 1400w, assets/img/product-oil-refined-card-2000.webp 2000w">
-            <img src="assets/img/product-oil-refined-card-1400.jpg" sizes="100vw" srcset="assets/img/product-oil-refined-card-800.jpg 800w, assets/img/product-oil-refined-card-1400.jpg 1400w, assets/img/product-oil-refined-card-2000.jpg 2000w" alt="Пляшка і скляна мисочка світлої соняшникової олії з насінням" data-i18n-attr="alt:alt.oilLight" width="1400" height="700" loading="lazy" decoding="async">
+            <source type="image/webp" sizes="(min-width: 1024px) 40vw, 100vw" srcset="assets/img/product-oil-unrefined-card-800.webp 800w, assets/img/product-oil-unrefined-card-1400.webp 1400w, assets/img/product-oil-unrefined-card-2000.webp 2000w">
+            <img src="assets/img/product-oil-unrefined-card-1400.jpg" sizes="(min-width: 1024px) 40vw, 100vw" srcset="assets/img/product-oil-unrefined-card-800.jpg 800w, assets/img/product-oil-unrefined-card-1400.jpg 1400w, assets/img/product-oil-unrefined-card-2000.jpg 2000w" alt="Пляшка і скляна мисочка ріпакової олії з насінням" data-i18n-attr="alt:alt.homeRapeseed" width="1400" height="700" loading="lazy" decoding="async">
           </picture>
-          <span class="soon__tag" data-i18n="pp.soon.tag">Незабаром</span>
         </figure>
-        <div class="spread__body soon__body" data-reveal>
-          <p class="caption spread__meta" data-i18n="pp.soon.meta">Розвиток виробництва</p>
-          <h2 class="h2 soon__title" id="soon-title" data-i18n="pp.soon.title">Рафінована олія</h2>
-          <p class="spread__text" data-i18n="pp.soon.text">На&nbsp;підприємстві будується власний рафінатор. Після його запуску до&nbsp;нашої продукції додасться рафінована соняшникова олія.</p>
-          <ol class="soon-steps" aria-label="Етапи" data-i18n-attr="aria-label:pp.soon.stages">
-            <li class="soon-steps__item is-done" data-i18n="pp.soon.s1">Проєкт</li>
-            <li class="soon-steps__item is-current" aria-current="step" data-i18n="pp.soon.s2">Будівництво</li>
-            <li class="soon-steps__item" data-i18n="pp.soon.s3">Запуск</li>
-          </ol>
-          <a class="btn spread__cta" href="contacts.html?product=%D0%A0%D0%B0%D1%84%D1%96%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B0%20%D0%BE%D0%BB%D1%96%D1%8F#form" data-product="pp.soon.title">
-            <span data-i18n="pp.soon.cta">Дізнатися першими</span>
+        <div class="spread__body" data-reveal>
+          <p class="caption spread__meta" data-i18n="pp.p5.meta">Олія / подвійне пресування</p>
+          <h2 class="spread__title" id="p5-title" data-i18n="pp.p5.name">Ріпакова олія</h2>
+          <p class="spread__text" data-i18n="pp.p5.desc">Виробляємо нерафіновану ріпакову олію методом подвійного пресування&nbsp;— без&nbsp;хімічних розчинників.</p>
+          <div class="spec-cols" style="--rows: 2">
+            <div class="spec-col">
+              <dl class="spec">
+                <div class="spec__row"><dt data-i18n="pp.k.raw">Сировина</dt><dd data-i18n="pp.v.rape">Насіння ріпаку</dd></div>
+                <div class="spec__row"><dt data-i18n="pp.k.kind">Вид</dt><dd data-i18n="pp.v.unrefined">Нерафінована</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="spread__note" data-i18n="pp.note">Якісні показники, обсяги, умови та&nbsp;терміни поставки запитуйте в&nbsp;наших фахівців.</p>
+          <a class="btn spread__cta" href="contacts.html?product=%D0%A0%D1%96%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%BE%D0%BB%D1%96%D1%8F#form" data-product="pp.p5.name">
+            <span data-i18n="pp.cta">Запит співпраці</span>
             <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
           </a>
         </div>
@@ -201,7 +203,7 @@
 
       <!-- 2.2 Sunflower and rapeseed cake — the quality parameters (sunflower cake): oliyatorg.ua/produktsiya/zhmyh/ -->
       <!-- TODO: from client — quality parameters of the rapeseed cake, form (flakes / pellets), packaging -->
-      <section class="panel spread spread--flip" id="cake" data-tone="base" aria-labelledby="p2-title">
+      <section class="panel spread" id="cake" data-tone="base" aria-labelledby="p2-title">
         <figure class="spread__media" data-reveal>
           <picture>
             <source media="(min-width: 1024px)" type="image/webp" sizes="40vw" srcset="assets/img/product-cake-spread-800.webp 800w, assets/img/product-cake-spread-1400.webp 1400w">
@@ -238,6 +240,35 @@
           <p class="spread__note" data-i18n="pp.note">Якісні показники, обсяги, умови та&nbsp;терміни поставки запитуйте в&nbsp;наших фахівців.</p>
           <a class="btn spread__cta" href="contacts.html?product=%D0%9C%D0%B0%D0%BA%D1%83%D1%85%D0%B0%20%D1%81%D0%BE%D0%BD%D1%8F%D1%88%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%2C%20%D1%80%D1%96%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0#form" data-product="pp.p2.name">
             <span data-i18n="pp.cta">Запит співпраці</span>
+            <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2.1a Refined oil — coming soon: the plant is building its own refinery (client's wording). The light oil photo (4:5) on
+           the right (.spread--flip) with a "coming soon" tag, the text and a three-step progress line (project — construction — launch) on the
+           left, on --surface. The button opens the contact form with "Мене цікавить: Рафінована олія." (data-product, main.js). -->
+      <section class="panel spread spread--flip soon" id="refined-oil" data-tone="surface" aria-labelledby="soon-title">
+        <figure class="spread__media soon__media" data-reveal>
+          <picture>
+            <source media="(min-width: 1024px)" type="image/webp" sizes="35vw" srcset="assets/img/product-oil-refined-700.webp 700w, assets/img/product-oil-refined-1200.webp 1200w, assets/img/product-oil-refined-1800.webp 1800w">
+            <source media="(min-width: 1024px)" sizes="35vw" srcset="assets/img/product-oil-refined-700.jpg 700w, assets/img/product-oil-refined-1200.jpg 1200w, assets/img/product-oil-refined-1800.jpg 1800w">
+            <source type="image/webp" sizes="100vw" srcset="assets/img/product-oil-refined-card-800.webp 800w, assets/img/product-oil-refined-card-1400.webp 1400w, assets/img/product-oil-refined-card-2000.webp 2000w">
+            <img src="assets/img/product-oil-refined-card-1400.jpg" sizes="100vw" srcset="assets/img/product-oil-refined-card-800.jpg 800w, assets/img/product-oil-refined-card-1400.jpg 1400w, assets/img/product-oil-refined-card-2000.jpg 2000w" alt="Пляшка і скляна мисочка світлої соняшникової олії з насінням" data-i18n-attr="alt:alt.oilLight" width="1400" height="700" loading="lazy" decoding="async">
+          </picture>
+          <span class="soon__tag" data-i18n="pp.soon.tag">Незабаром</span>
+        </figure>
+        <div class="spread__body soon__body" data-reveal>
+          <p class="caption spread__meta" data-i18n="pp.soon.meta">Розвиток виробництва</p>
+          <h2 class="h2 soon__title" id="soon-title" data-i18n="pp.soon.title">Рафінована олія</h2>
+          <p class="spread__text" data-i18n="pp.soon.text">На&nbsp;підприємстві будується власний рафінатор. Після його запуску до&nbsp;нашої продукції додасться рафінована соняшникова олія.</p>
+          <ol class="soon-steps" aria-label="Етапи" data-i18n-attr="aria-label:pp.soon.stages">
+            <li class="soon-steps__item is-done" data-i18n="pp.soon.s1">Проєкт</li>
+            <li class="soon-steps__item is-current" aria-current="step" data-i18n="pp.soon.s2">Будівництво</li>
+            <li class="soon-steps__item" data-i18n="pp.soon.s3">Запуск</li>
+          </ol>
+          <a class="btn spread__cta" href="contacts.html?product=%D0%A0%D0%B0%D1%84%D1%96%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B0%20%D0%BE%D0%BB%D1%96%D1%8F#form" data-product="pp.soon.title">
+            <span data-i18n="pp.soon.cta">Дізнатися першими</span>
             <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
           </a>
         </div>
