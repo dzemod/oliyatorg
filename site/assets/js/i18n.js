@@ -55,7 +55,7 @@ window.I18N = {
     'numbers.s4': 'thousand tons — oil tanks',
 
     'products.eyebrow': 'Products',
-    'products.title': 'A natural product <em>from sunflower</em>',
+    'products.title': 'A natural product <em>from sunflower and&nbsp;rapeseed</em>',
     'products.all': 'All products',
     'products.c1.meta': 'Oil / double pressed',
     'products.c1.title': 'Rapeseed oil',
