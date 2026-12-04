@@ -2,6 +2,7 @@
 //
 // Usage:  node tools/optimize_media.mjs            (skip files that are already built)
 //         node tools/optimize_media.mjs --force    (rebuild everything)
+//         node tools/optimize_media.mjs --client-only   (only the client photos)
 //
 // Photos  images/<name>.jpg  ->  site/assets/img/<name>-{800,1400,2400}.{webp,jpg}
 //         (portrait photos: 700/1200/1800). Double extensions like .jpg.jpg are handled.
@@ -160,8 +161,6 @@ async function poster(videoFile) {
 const CLIENT = {
   'sunflower-cross-section': [640, 960, 1280],
   'field-sunset': [480, 800, 1066],
-  'haystack-river': [480, 800, 1024],
-  'tree-fog': [480, 800, 1024],
 };
 for (const [name, widths] of Object.entries(CLIENT)) {
   const src = path.join(SRC, 'client-photos', `${name}.JPG`);
@@ -174,9 +173,33 @@ for (const [name, widths] of Object.entries(CLIENT)) {
   }
 }
 
+// Newer client photos, straight from images/ (Telegram exports named photo_<id>_y, 3:4, ~960×1280). Each is cropped to
+// its slot's ratio (crop = [top, bottom] in source pixels, full width) and saved under a readable name, never upscaled.
+// ESG rows are 16:9 (mobile and the open desktop row): a 3:4 source can't hold both the hands and the straw at 16:9,
+// so the crop keeps both hands and the twine whole. The About photo keeps 4:5 (its box changes ratio per breakpoint).
+// Not graded either, for the same reason as above.
+const CLIENT_CROPS = {
+  'esg-social-weaving': { src: 'photo_5231407807804942365_y.jpg', crop: [188, 728], widths: [480, 800, 960] },  // 16:9, hands + twine
+  'about-nature-wheat': { src: 'photo_5231407807804942362_y.jpg', crop: [40, 1240], widths: [480, 800, 959] },  // wheat bundles
+};
+for (const [name, { src: file, crop: [top, bottom], widths }] of Object.entries(CLIENT_CROPS)) {
+  const src = path.join(SRC, file);
+  if (!fs.existsSync(src)) continue;
+  const { width } = await sharp(src).metadata();
+  for (const w of widths) {
+    const webp = path.join(OUT, `${name}-${w}.webp`);
+    if (fresh(webp)) continue;
+    await sharp(src).rotate().extract({ left: 0, top, width, height: bottom - top })
+      .resize({ width: w, withoutEnlargement: true }).webp({ quality: 82, smartSubsample: true }).toFile(webp);
+    console.log(`${name}-${w}: webp ${kb(webp)}`);
+  }
+}
+if (process.argv.includes('--client-only')) process.exit(0);
+
 const files = fs.readdirSync(SRC);
 for (const f of files) {
   const name = baseName(f);
+  if (/^photo_d+_y$/.test(name)) continue;   // raw client exports: only the crops above are used
   if (/\.(jpe?g|png)$/i.test(f) && name !== 'hero-poster') await photo(f, name);
   if (/\.(jpe?g|png)$/i.test(f) && CARDS[name]) await card(f, name);
   if (/\.(jpe?g|png)$/i.test(f) && SPREADS[name]) await cardFromBox(f, name, SPREADS[name], 'spread', 1, [800, 1400]);

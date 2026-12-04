@@ -137,7 +137,7 @@ window.I18N = {
 
     // contacts.html
     'meta.ctTitle': 'Contacts — Oliyatorg',
-    'meta.ctDesc': 'Oliyatorg contacts: 5 Symona Petliury Street, Kyiv; phones +38 050 440 00 89, +38 044 228 11 97; office@oliyatorg.ua. Write to us about cooperation.',
+    'meta.ctDesc': 'Oliyatorg contacts: 5 Symona Petliury Street, Kyiv; phone +38 050 440 00 89; office@oliyatorg.ua. Write to us about cooperation.',
     'ct.lead': 'Send us a message and our manager will get back to you soon, in whatever way suits you best.',
     'ct.social': 'Social media',
     'ct.linkedin': 'Oliyatorg on LinkedIn',
@@ -291,9 +291,9 @@ window.I18N = {
     'footer.copy': 'Oliyatorg. All rights reserved',
 
 
-    'alt.treeFog': 'A tree in the morning mist with the sun shining through its branches',
+    'alt.wheatBundles': 'Dried bundles of wheat, lavender, poppy heads and flax tied with twine on a dark background',
     'alt.fieldSunset': 'Fields and hills at sunset',
-    'alt.haystackRiver': 'A haystack on the bank of a wide river with small islands',
+    'alt.esgWeaving': 'Hands in an embroidered shirt winding twine over a bundle of straw for weaving',
     'alt.sunflowerCut': 'Cross-section of a sunflower head with its seeds on a dark background',
     'alt.nature': 'Close-up of a sunflower head with dew drops',
     'alt.people': 'Hands in work gloves holding sunflower seeds',
