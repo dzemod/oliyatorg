@@ -450,6 +450,12 @@
     // browser never scrolls it sideways)
     document.addEventListener('focusin', e => {
       if (!hTween || !track.contains(e.target)) return;
+      const slider = e.target.closest('[data-slider]');
+      if (slider) {   // the slider brings its own card into view; the page only brings the panel (keyboard focus, never a click or drag)
+        const s = slider.getBoundingClientRect();
+        if (e.target.matches(':focus-visible') && (s.left < 0 || s.right > root.clientWidth + 1)) jumpTo(stripTop(slider.closest('.panel')));
+        return;
+      }
       const r = e.target.getBoundingClientRect();
       if (r.left >= 0 && r.right <= root.clientWidth) return;
       const x = r.left - track.getBoundingClientRect().left;
@@ -602,48 +608,60 @@
   }
 
   /* ---------- Certificates slider (home): one card per step ----------
-     The row moves with a transform (0.5s, CSS); arrows, swipe / drag (pointer events) and ← → while focus is inside.
+     The row moves with a transform (0.5s, CSS); arrows, swipe / drag (pointer events) and ← → while focus is inside or on
+     the arrows. The wheel is never captured: it scrolls the page. The slider's right padding (desktop strip) is where the
+     next card peeks in. The counter: the first whole card in view / all cards.
      A drag never opens the lightbox: the click after it is swallowed. Tabbing to a card brings it into view. */
   const slider = $('[data-slider]');
   if (slider) {
     const track = $('.slider__track', slider);
     const items = $$('.cert', track);
     const prev = $('[data-slider-prev]'), next = $('[data-slider-next]');
+    const now = $('[data-slider-now]'), two = n => String(n).padStart(2, '0');
+    $('[data-slider-total]').textContent = two(items.length);
     let i = 0, x = 0;
-    const metrics = () => {
-      const step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0;
-      const end = items[items.length - 1];
-      const max = Math.max(0, end.offsetLeft + end.offsetWidth - slider.clientWidth);
-      return { step, max, last: step ? Math.ceil(max / step - .01) : 0 };
+    const metrics = () => {   // exact (fractional) widths: rounded ones add up to an extra step over many cards
+      const rect = el => el.getBoundingClientRect();
+      const l0 = rect(items[0]).left;
+      const step = items.length > 1 ? rect(items[1]).left - l0 : 0;
+      const view = slider.clientWidth - parseFloat(getComputedStyle(slider).paddingRight);
+      const max = Math.max(0, rect(items[items.length - 1]).right - l0 - view);
+      return { step, view, max, last: step ? Math.ceil(max / step - .01) : 0 };
     };
     const go = k => {
       const m = metrics();
       i = Math.max(0, Math.min(k, m.last));
       x = Math.min(i * m.step, m.max);
       track.style.transform = `translateX(${-x}px)`;
+      now.textContent = two(i + 1);
+      const focused = document.activeElement;
       prev.disabled = i === 0;
       next.disabled = i === m.last;
+      // a focused arrow that has just been disabled hands the focus to the other one, so ← → keep working
+      if (focused === prev && prev.disabled) next.focus({ preventScroll: true });
+      if (focused === next && next.disabled) prev.focus({ preventScroll: true });
     };
     prev.addEventListener('click', () => go(i - 1));
     next.addEventListener('click', () => go(i + 1));
-    const off = () => root.classList.contains('is-x');   // the sideways strip shows all five cards in one row: no slider
-    slider.addEventListener('keydown', e => {
-      if (off() || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    [slider, $('[data-slider-nav]')].forEach(el => el.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       go(i + (e.key === 'ArrowRight' ? 1 : -1));
-    });
+    }));
     slider.addEventListener('focusin', e => {
-      const item = e.target.closest('.cert');
-      if (!item || off()) return;
-      const { step } = metrics(), l = item.offsetLeft, r = l + item.offsetWidth;
-      if (l < x) go(Math.floor(l / step));
-      else if (r > x + slider.clientWidth) go(Math.ceil((r - slider.clientWidth) / step));
+      const k = items.indexOf(e.target.closest('.cert'));
+      // keyboard focus only: a press on the peeking card must not move the row under the pointer
+      if (k >= 0 && e.target.matches(':focus-visible')) {
+        const { step, view } = metrics(), l = k * step, r = l + items[k].offsetWidth;
+        if (l < x - 1) go(k);
+        else if (r > x + view + 1) go(Math.ceil((r - view) / step - .01));
+      }
       slider.scrollLeft = 0;   // the browser may scroll the clipped window to the focused card: the transform does it
     });
-    // swipe / drag: the row follows the pointer, then snaps one card on (> 40px) or back
+    // swipe / drag: the row follows the pointer, then snaps to a card: at least one on (> 40px), or back
     let x0 = null, dx = 0, dragged = false;
     slider.addEventListener('pointerdown', e => {
-      if (e.button || off()) return;
+      if (e.button) return;
       x0 = e.clientX; dx = 0; dragged = false;
     });
     slider.addEventListener('pointermove', e => {
@@ -656,7 +674,7 @@
       if (x0 === null) return;
       x0 = null;
       slider.classList.remove('is-dragging');
-      if (dragged) go(i + (dx < -40 ? 1 : dx > 40 ? -1 : 0));
+      if (dragged) go(i - (Math.abs(dx) > 40 ? Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / metrics().step)) : 0));
     };
     slider.addEventListener('pointerup', release);
     slider.addEventListener('pointercancel', release);

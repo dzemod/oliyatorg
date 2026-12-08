@@ -340,10 +340,12 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 /* no clamping in the slider either: the language version ("(англійська версія)") must stay readable; the subgrid rows keep every card the same height */
 .cert-grid--home .cert__title, .cert-grid--home .cert__desc { -webkit-line-clamp: unset; }
 
-/* the head: label, heading, text, then the "all certificates" button on the same left line (tablets and desktop: the
-   slider arrows after it). Phones: the controls under the cards — the two arrows, then the full-width button. */
-.certs__controls { display: flex; align-items: stretch; gap: 8px; margin-top: 32px; }
-.certs__controls .certs__all { margin-left: 8px; }
+/* the head: label, heading, text, then the "all certificates" button and, 24px under it, the slider's row: the two
+   arrows and the counter. Below 1024px: that row under the cards, then the full-width button (see "Certificates head"). */
+.certs__controls { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 32px; }
+.certs__nav { display: flex; align-items: center; gap: 8px; }
+.certs__count { margin-left: 12px; font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); }   /* 8 + 12 = 20px after the arrows */
+.certs__now { color: var(--text); }
 .slider__arrow {
   display: grid; place-items: center; flex: none; width: 54px; height: 54px; background: var(--surface-2); color: var(--text);
   transition: background-color .25s ease, color .25s ease, opacity .25s ease;
@@ -357,14 +359,6 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
   .certs__head .certs__title { grid-column: 1; grid-row: 2; }
   .certs .certs__lead { grid-column: 1; grid-row: 3; }
   .certs__controls { grid-column: 1; grid-row: 4; justify-self: start; margin: 32px 0 0; }
-}
-@media (min-width: 768px) {
-  .certs__controls .certs__all { order: -1; margin: 0 8px 0 0; }   /* the button first, on the text's left line */
-}
-@media (max-width: 639px) {
-  .certs__controls { flex-wrap: wrap; }
-  .certs__controls .certs__all { flex: 1 1 100%; display: flex; margin-left: 0; }
-  .certs__controls .certs__all > span:not(.btn__box) { flex: 1; justify-content: center; }
 }
 
 /* the slider: a clipped window over one row of cards; the row moves with a transform, one card per step (main.js).
@@ -1114,12 +1108,11 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 }
 
 /* phones (below 768px): the heading-row buttons move to the end of their section, after the cards, full width, 32px under
-   them (the head dissolves, so its parts become the section's own column). Certificates: the arrows under the cards
-   (left, 16px apart), then the full-width "all certificates" button. Tablets and desktop keep the button in the head row. */
+   them (the head dissolves, so its parts become the section's own column). Tablets and desktop keep the button in the head row. */
 @media (max-width: 767px) {
-  .products.panel, .production.panel, .certs.panel:not(.certs--page) { display: flex; flex-direction: column; }
-  .products__head, .production__head, .certs__head { display: contents; }
-  .products .pill, .production .eyebrow, .certs .eyebrow { align-self: flex-start; }
+  .products.panel, .production.panel { display: flex; flex-direction: column; }
+  .products__head, .production__head { display: contents; }
+  .products .pill, .production .eyebrow { align-self: flex-start; }
   .products .products__all, .production .production__more { order: 1; margin-top: 32px; }
   /* Products: the four cards in one swipe row (scroll-snap), the next card peeking in; the cards share rows (subgrid),
      so the photos, captions and titles sit on the same lines */
@@ -1131,9 +1124,6 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
   .products .cards::-webkit-scrollbar { display: none; }
   .products .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; scroll-snap-align: start; }
   .products .card__link { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
-  .certs .certs__controls { order: 1; flex-wrap: wrap; gap: 32px 16px; margin-top: 16px; }
-  .certs .certs__controls .certs__all { flex: 1 1 100%; display: flex; margin-left: 0; }
-  .certs .certs__controls .certs__all > span:not(.btn__box) { flex: 1; justify-content: center; }
 }
 
 /* =========================================================================
@@ -1161,8 +1151,7 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
    Desktop home page, sideways (html.is-x on top of html.is-h.is-v; main.js, GSAP ScrollTrigger)
    The sections stand side by side on one strip (.track) under the fixed header; the page's vertical scroll moves the
    strip from right to left. Every section keeps its current design and is exactly one screen under the header tall
-   (--panel-h): most are one screen wide, the ones with a row of cards (Production, Certificates) as wide
-   as their row. Nothing scrolls inside a section: tall blocks are laid out in columns and sized with the screen height.
+   (--panel-h): most are one screen wide, Production at least as wide as its row of cards. Nothing scrolls inside a section: tall blocks are laid out in columns and sized with the screen height.
    Phones, tablets, reduced motion and the other pages never get html.is-x.
    ========================================================================= */
 .hprogress { display: none; }
@@ -1258,23 +1247,19 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
     font-size: 17px; line-height: 1.6; opacity: var(--o); transform: translateY(calc((1 - var(--o)) * 12px));
   }
 
-  /* Certificates: the head (label, heading, text, button) on the left, then all five cards in one row (no slider);
-     each card as tall as the panel, its thumbnail takes the free height */
+  /* Certificates: one screen — the head (label, heading, text, button, slider arrows and counter) on columns 1–4, the
+     slider from column 5 to the screen's right edge. Three whole cards (two under 1680px) fill columns 5–12; the next one
+     peeks in the page margin, which is the slider's right padding (overflow clips at the padding's edge). Each card is as
+     tall as the panel, its thumbnail takes the free height. */
   html.is-x .track > .panel.certs {
-    --certs-head: clamp(340px, 27vw, 520px);
-    --cert-w: clamp(260px, calc(var(--panel-h) * .42), 400px);
-    --cert-n: 10;   /* the number of certificate cards in the home slider */
-    --certs-gap: clamp(48px, 5vw, 96px);
-    display: grid; grid-template-columns: var(--certs-head) auto; grid-template-rows: minmax(0, 1fr); column-gap: var(--certs-gap);
-    width: calc(2 * var(--pad) + var(--certs-head) + var(--certs-gap) + var(--cert-n) * var(--cert-w) + (var(--cert-n) - 1) * 24px);
+    display: grid; grid-template-columns: calc(4 * var(--col) + 3 * var(--gap)) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: var(--gap);
+    padding-right: 0;
   }
   html.is-x .certs .certs__head { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
-  /* the button on the left line and on the bottom line, level with the cards' bottom */
-  html.is-x .certs .certs__controls { align-self: flex-start; }
-  html.is-x .certs .certs__controls .certs__all { margin-left: 0; }
-  html.is-x .certs .slider__arrow { display: none; }
-  html.is-x .certs .slider { --g: 24px; height: 100%; margin: 0; padding: 0; overflow: visible; }
-  html.is-x .certs .slider__track { height: 100%; grid-auto-columns: var(--cert-w); grid-template-rows: auto minmax(0, 1fr) auto auto; transform: none !important; transition: none; }
+  /* 8px above the cards for the hover rise */
+  html.is-x .certs .slider { --cw: calc((100% - var(--g)) / 2); height: calc(100% + 8px); margin: -8px 0 0; padding: 8px var(--pad) 0 0; }
+  html.is-x .certs .slider__track { height: 100%; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  @media (min-width: 1680px) { html.is-x .certs .slider { --cw: calc((100% - 2 * var(--g)) / 3); } }
   html.is-x .certs .cert__card { padding: clamp(20px, 2.8vh, 32px); }
   html.is-x .certs .cert__media { height: auto; min-height: 0; margin-top: clamp(14px, 2.2vh, 24px); padding: clamp(12px, 1.8vh, 20px); }
   html.is-x .certs .cert__title { margin-top: clamp(14px, 2.2vh, 24px); font-size: clamp(17px, 2vh, 20px); }
@@ -1322,8 +1307,6 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
     font-size: clamp(48px, 6.4vh, 88px); line-height: 1.05; letter-spacing: -.02em;
   }
   html.is-h .track > .panel .certs__lead { max-width: 640px; margin: 32px 0 0; font-size: clamp(19px, 2.2vh, 22px); line-height: 1.6; text-wrap: pretty; }
-  /* Certificates (sideways strip): the left column on 4 of the 12 columns, as tall as the cards */
-  html.is-x .track > .panel.certs { --certs-head: calc(4 * var(--col) + 3 * var(--gap)); }
   /* ESG (Ukrainian): "Енергонезалежність" is 8.8em wide — the heading never gets wider than its four columns, so on
      1366–1440px screens it stays a little under the shared size instead of running into the table */
   /* Contacts: "нашим партнером?" is about 9em wide — the heading never gets wider than the gold panel (a container),
@@ -1348,11 +1331,18 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 }
 
 /* Certificates head (home page, every layout): one top-aligned flow from the cards' top line — label, 16px, heading,
-   32px, text, 40px, the "all certificates" button (phones: full width, the slider arrows under it, then the cards) */
+   32px, text, 40px, the "all certificates" button, 24px, the slider's arrows and counter. Below 1024px the head
+   dissolves: after the text come the cards, then the arrows and counter (left), then the full-width button. */
 .track > .panel.certs .eyebrow { margin-bottom: 16px; }
 .track > .panel.certs .certs__lead { margin-top: 32px; }
-.track > .panel.certs .certs__controls { order: 0; margin-top: 40px; padding-top: 0; }
-.track > .panel.certs .certs__controls .certs__all { order: -1; }
+.track > .panel.certs .certs__controls { margin-top: 40px; }
+@media (min-width: 1024px) { .certs__controls .certs__all { order: -1; } }
+@media (max-width: 1023px) {
+  .track > .panel.certs:not(.certs--page) { display: flex; flex-direction: column; }
+  .track > .panel.certs .certs__head { display: contents; }
+  .track > .panel.certs .eyebrow { align-self: flex-start; }
+  .track > .panel.certs .certs__controls { order: 1; align-items: stretch; margin-top: 24px; }
+}
 
 /* =========================================================================
    About — values tabs (after the Veltom "home-two" tabs): a row of three tabs (Nature / People / Quality) spread over
