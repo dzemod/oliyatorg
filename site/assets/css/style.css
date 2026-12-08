@@ -382,6 +382,7 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 .cert-grid--page .cert__card { grid-template-rows: none; }
 .cert-grid--page .cert__title, .cert-grid--page .cert__desc { -webkit-line-clamp: unset; }
 @media (max-width: 639px) {   /* phones: the thumbnail on top, then the tag, title and scope */
+  .cert-grid--page { grid-auto-rows: 1fr; }   /* every card the same height */
   .cert-grid--page .cert__media { order: -1; margin: 0 0 24px; }
 }
 @media (min-width: 640px) {
