@@ -10,7 +10,7 @@ Rewrite of the English (EN) version of the site. The Ukrainian version is unchan
 |---|---|---|
 | Interface labels (`ui.home`) — Home, Products, Production, Certificates, Contact | Oliyatorg — home | Oliyatorg home page |
 | Navigation (`nav.contacts`) — Home, Products, Production, Certificates, Contact | Contacts | Contact |
-| Products (`products.title`) — Home, Products | A natural product <em>from sunflower and rapeseed</em> | Natural products <em>from sunflower and rapeseed</em> |
+| Products (`products.title`) — Home, Products | A natural product from sunflower and rapeseed | Natural products from sunflower and rapeseed |
 | Products (`products.c1.meta`) — Home, Products | Oil / double pressed | Oil / double-pressed |
 | Products (`products.c2.meta`) — Home, Products | Press cake / animal feed | Cake / for animal feed |
 | Production steps (`production.s1.title`) — Home, Production | Raw material intake | Seed intake |
@@ -55,7 +55,7 @@ Rewrite of the English (EN) version of the site. The Ukrainian version is unchan
 | Production steps (`production.s3.text`) | We get quality oil and press cake, a nutritious part of animal feed | We produce high-quality oil and cake, a nutritious ingredient in animal feed |
 | Production steps (`production.s4.text`) | A certified laboratory; oil is stored in tanks of up to 5,000 tons | Certified laboratory; oil storage tanks with a capacity of up to 5,000 tons |
 | Export (`export.eyebrow`) | Export & partnership | Export and partnership |
-| Export (`export.title`) | Ukrainian oil — <em>for international partners</em> | Ukrainian oil — <em>for partners worldwide</em> |
+| Export (`export.title`) | Ukrainian oil — for international partners | Ukrainian oil — for partners worldwide |
 | Export (`export.b1.title`) | Where we deliver | Export markets |
 | Export (`export.b1.text`) | USA, Europe, India, China, the Middle East, Africa, Australia | USA, Europe, India, China, the Middle East, Africa and Australia |
 | Export (`export.b2.text`) | We build long-term partnerships with suppliers and customers | We build long-term relationships with suppliers and customers |
@@ -65,7 +65,7 @@ Rewrite of the English (EN) version of the site. The Ukrainian version is unchan
 | ESG (`esg.r5.text`) | Non-stop operation even during power outages | Uninterrupted operation, even during power outages |
 | ESG (`esg.r3.text`) | The goal: an energy island and maximum energy independence | Our goal: an energy island with maximum energy independence |
 | ESG (`esg.r4.text`) | We support sport, culture and local community initiatives | We support sports, culture and local community initiatives |
-| Certificates (`certs.title`) | Confirmed <em>quality</em> | Certified <em>quality</em> |
+| Certificates (`certs.title`) | Confirmed quality | Certified quality |
 | Certificates (`certs.lead`) | Quality begins with the careful selection of raw materials and is ensured at every stage of production. | Quality starts with careful selection of raw materials and is maintained at every stage of production. |
 
 ## Products page
@@ -106,9 +106,9 @@ Rewrite of the English (EN) version of the site. The Ukrainian version is unchan
 | Section (key) | Old English | New English |
 |---|---|---|
 | Page title / meta description (`meta.prodDesc`) | Oliyatorg production: double mechanical pressing without chemical solvents, processing of 100 thousand tonnes of sunflower seeds a year, a certified laboratory, a solar power plant, a sunflower husk boiler house and its own generator. | Oliyatorg production: solvent-free double mechanical pressing, 100,000 tons of sunflower seeds processed per year, a certified laboratory, a solar power plant, a husk-fired boiler house and an on-site generator. |
-| Production (`prod.title`) | Double pressing technology — <em>the purity and quality of a natural product</em> | Double-pressing technology — <em>for a pure, natural product</em> |
+| Production (`prod.title`) | Double pressing technology — the purity and quality of a natural product | Double-pressing technology — for a pure, natural product |
 | Production (`prod.lead`) | At the Oliyatorg plant we use double mechanical pressing: we obtain vegetable oil from sunflower seeds and rapeseed without chemical solvents. Our production capacity allows us to process 100 thousand tonnes of sunflower seeds a year. | At the Oliyatorg plant we use double mechanical pressing to extract vegetable oil from sunflower seeds and rapeseed without solvents. Our processing capacity is 100,000 tons of sunflower seeds per year. |
-| Production (`prod.tech.title`) | Quality <em>without chemical extraction</em> | Quality <em>without solvent extraction</em> |
+| Production (`prod.tech.title`) | Quality without chemical extraction | Quality without solvent extraction |
 | Production (`prod.std.text`) | Environmental responsibility, social responsibility and transparent corporate governance are an inseparable part of our business philosophy. Quality begins with the careful selection of raw materials and is ensured at every stage of production. | Environmental and social responsibility and transparent corporate governance are integral to the way we do business. Quality starts with careful selection of raw materials and is maintained at every stage of production. |
 | Production (`prod.std.kosher`) | Crude and refined sunflower and rapeseed oil, cake. Issued by the Kashruth Committee of Ukraine. | Crude and refined sunflower and rapeseed oil, plus cake. Issued by the Kashruth Committee of Ukraine. |
 | Production (`prod.s1.text`) | Quality starts with a careful choice of raw material. We take seeds from trusted farmers, check their quality at intake and store them in our own grain elevator. | Quality starts with careful selection of raw materials. We source seed from trusted farmers, check its quality on intake and store it in our own grain elevator. |
@@ -136,7 +136,7 @@ Rewrite of the English (EN) version of the site. The Ukrainian version is unchan
 | Section (key) | Old English | New English |
 |---|---|---|
 | Page title / meta description (`meta.certsDesc`) | Oliyatorg certificates: ISO 22000, organic production (EU, USDA), GMP+, Halal, Kosher. | Oliyatorg certificates: ISO 22000, EU and USDA organic, GMP+, Halal and Kosher. |
-| Certificates (`certsPage.title`) | Quality is not an option. <em>It is our standard</em> | Quality isn’t optional. <em>It’s our standard</em> |
+| Certificates (`certsPage.title`) | Quality is not an option. It is our standard | Quality isn’t optional. It’s our standard |
 | Certificates (`certsPage.lead`) | Quality begins with the careful selection of raw materials and is ensured at every stage of production. | Quality starts with careful selection of raw materials and is maintained at every stage of production. |
 
 ## Contact page
@@ -148,7 +148,7 @@ Rewrite of the English (EN) version of the site. The Ukrainian version is unchan
 | Contacts (`ct.lead`) | Send us a message and our manager will get back to you soon, in whatever way suits you best. | Send us a message and our manager will get back to you shortly, by whichever channel suits you best. |
 | Contacts (`ct.map`) | How to find us | Find us |
 | Contact form (`form.consent`) | I agree to the processing of my personal data to answer this message | I agree to the processing of my personal data to respond to this message |
-| Contact form (`modal.title`) | Let’s talk <em>about cooperation</em> | Let’s talk about <em>working together</em> |
+| Contact form (`modal.title`) | Let’s talk about cooperation | Let’s talk about working together |
 
 ## Certificate data (certificates.json, English fields)
 
