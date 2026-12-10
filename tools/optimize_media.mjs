@@ -57,7 +57,6 @@ async function photo(file, name) {
 const RATIO = 2;
 const FILL = .53;
 const CARDS = {
-  'product-briquettes': [.42, .9],
   'product-cake': { box: [.139, .29, .80, .968], crop: .915, fill: .46 },   // grey strip on the right; whole down to ~0.92:1
 };
 
@@ -204,27 +203,47 @@ if (process.argv.includes('--client-only')) process.exit(0);
 // as the CARDS above), blurred so they don't show as stripes, with the photo feathered over them. Never upscaled: every width is below the crop's width in source pixels.
 // GRADE: the light grade that brings these to the cake / briquettes look (measured on the backdrop: ~12 % brighter,
 // a touch greener and warmer) — out = a × in + b per channel.
+// The briquettes (images/briquettes.jpeg, 2304×1728, matching the real dark charcoal-grey product) take the same crops;
+// their backdrop is darker than the set, so their own grade lifts it to the cake / oils backdrop
+// (floor ~141,156,138 -> ~176,189,164) and fades out from luminance 120 down to 60, so the briquettes keep their dark grey:
+//   briquettes-card-{800,1400,2000}    4:3, fill .62 — home card and the phone / tablet products spread (4:3); fits the source, no added backdrop
+//   briquettes-spread-{800,1400,2000}  0.85:1, fill .66, bottom-anchored (wall added above; shown at 50% 100%) — the desktop products spread (0.61–1.36:1)
 const OILS = {
   'sunflower-oil': { box: [.135, .21, .925, .925], crops: ['card', 'spread'] },
   'rapeseed-oil': { box: [.135, .21, .89, .925], crops: ['card', 'spread'] },
   'refined-oil': { box: [.135, .21, .92, .87], crops: ['card', 'portrait'] },
+  'briquettes': { file: 'briquettes.jpeg', box: [.23, .255, .82, .88], crops: ['wide', 'square'],
+    grade: { a: [1.15, 1.12, 1.10], b: [12, 14, 12], dark: [60, 120] } },
 };
 const OIL_CROPS = {
   card: { suffix: '', ratio: 4 / 3, fill: .80, widths: [800, 1400, 2000] },
   spread: { suffix: '-spread', ratio: .85, fill: .78, widths: [800, 1400, 2000] },
   portrait: { suffix: '-portrait', ratio: .8, fill: .86, widths: [700, 1200, 1800] },
+  wide: { suffix: '-card', ratio: 4 / 3, fill: .62, widths: [800, 1400, 2000] },
+  square: { suffix: '-spread', ratio: .85, fill: .66, widths: [800, 1400, 2000], anchor: 'bottom' },
 };
 const GRADE = { a: [1.05, 1.02, .98], b: [10, 15, 10] };
-for (const [name, { box: [l, t, r, b], crops }] of Object.entries(OILS)) {
-  const src = path.join(SRC, `${name}.jpg`);
+// a × in + b, blended in by luminance: none at or below dark[0], full at or above dark[1]
+async function gradeKeepDark(buf, { a, b, dark: [lo, hi] }) {
+  const { data, info } = await sharp(buf).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 3) {
+    const lum = .2126 * data[i] + .7152 * data[i + 1] + .0722 * data[i + 2];
+    const w = Math.max(0, Math.min(1, (lum - lo) / (hi - lo)));
+    for (let c = 0; c < 3; c++) data[i + c] = Math.max(0, Math.min(255, Math.round(data[i + c] + w * ((a[c] - 1) * data[i + c] + b[c]))));
+  }
+  return sharp(data, { raw: info }).png().toBuffer();
+}
+for (const [name, { file, box: [l, t, r, b], crops, grade }] of Object.entries(OILS)) {
+  const src = path.join(SRC, file || `${name}.jpg`);
   if (!fs.existsSync(src)) continue;
   const { width: W, height: H } = await sharp(src).metadata();
   for (const kind of crops) {
-    const { suffix, ratio, fill, widths } = OIL_CROPS[kind];
+    const { suffix, ratio, fill, widths, anchor } = OIL_CROPS[kind];
     const cw = Math.round((r - l) * W / fill), ch = Math.round(cw / ratio);
     // centred on the group; when the crop fits the source on an axis, it is moved inside it instead of extended
     const place = (c, size, max) => { const s = Math.round(c - size / 2); return size <= max ? Math.min(Math.max(0, s), max - size) : s; };
-    const left = place((l + r) / 2 * W, cw, W), top = place((t + b) / 2 * H, ch, H);
+    // anchor 'bottom': the crop ends at the source's bottom edge, so any added backdrop is wall above, not floor below
+    const left = place((l + r) / 2 * W, cw, W), top = anchor === 'bottom' ? H - ch : place((t + b) / 2 * H, ch, H);
     const x0 = Math.max(0, left), y0 = Math.max(0, top);
     const x1 = Math.min(W, left + cw), y1 = Math.min(H, top + ch);
     const ext = { left: x0 - left, right: left + cw - x1, top: y0 - top, bottom: top + ch - y1 };
@@ -243,7 +262,7 @@ for (const [name, { box: [l, t, r, b], crops }] of Object.entries(OILS)) {
       const top = await sharp(buf).removeAlpha().joinChannel(alpha, { raw: { width: rw, height: rh, channels: 1 } }).png().toBuffer();
       buf = await sharp(base).composite([{ input: top, left: ext.left, top: ext.top }]).png().toBuffer();
     }
-    buf = await sharp(buf).linear(GRADE.a, GRADE.b).png().toBuffer();
+    buf = grade ? await gradeKeepDark(buf, grade) : await sharp(buf).linear(GRADE.a, GRADE.b).png().toBuffer();
     for (const w of widths) {
       const jpg = path.join(OUT, `${name}${suffix}-${w}.jpg`);
       const webp = path.join(OUT, `${name}${suffix}-${w}.webp`);

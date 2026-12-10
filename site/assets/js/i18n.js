@@ -306,7 +306,7 @@ window.I18N = {
     'alt.refinedOil': 'A bottle and a glass bowl of clear, pale refined oil with sunflower seeds',
     'alt.meal': 'Sunflower cake in a ceramic bowl',
     'alt.oil': 'A bottle and a small glass bowl of sunflower oil with seeds on a linen tablecloth',
-    'alt.briquettes': 'Sunflower husk fuel briquettes and sunflower seeds',
+    'alt.briquettes': 'Dark sunflower husk fuel briquettes and sunflower seeds',
     'alt.oilcake': 'A bottle of sunflower oil and pieces of sunflower cake on a table in the workshop',
     'alt.tanks': 'The plant’s elevator and tanks among sunflower fields',
     'alt.clean': 'Cleaned sunflower seeds, close-up',
