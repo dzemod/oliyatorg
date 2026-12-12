@@ -1463,6 +1463,7 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 .spec__row + .spec__row { border-top: 1px solid rgba(239, 236, 230, .14); }
 .spec dt { flex: 0 1 auto; font-size: 16px; color: var(--text-muted); }
 .spec dd { flex: 1 1 auto; font-size: 16px; text-align: right; color: var(--text); }
+.spec dd .nw { white-space: nowrap; }   /* a value with its unit never breaks at the slash ("МДж/кг") */
 .spec dd a { border-bottom: 1px solid var(--line); transition: color .2s ease, border-color .2s ease; }
 .spec dd a:hover { color: var(--accent); border-color: var(--accent); }
 
@@ -1482,6 +1483,9 @@ p, li, dd, figcaption, label { text-wrap: pretty; }
 .spec-col__title { display: block; margin: 0 0 8px; }
 .spec-col__title:empty { display: none; }
 .spec-cols__note { margin-top: 12px; }   /* the cake's basis note, under both columns */
+/* a titled group under a plain list (briquettes: raw material, then the quality indicators in two columns) */
+.spec-title { display: block; margin: 28px 0 8px; }
+.spec-title + .spec-cols { margin-top: 0; }
 .spec-cols:not(:has(.spec-col__title)) .spec-col + .spec-col { margin-top: 0; }   /* one list split in two: continuous */
 .spec-cols:not(:has(.spec-col__title)) .spec-col + .spec-col .spec__row:first-child { border-top: 1px solid rgba(239, 236, 230, .14); }
 
@@ -1536,6 +1540,7 @@ html.fade .panel.spread:not(.in) .rv { opacity: 0; transform: translateY(24px); 
   .spec-col .spec { display: contents; }
   .spec-col__title, .spec-col__title:empty { display: block; align-self: end; margin: 0; padding-bottom: 6px; contain: inline-size; }   /* the title wraps to its column, never widens it */
   .spec-cols__note { margin-top: 10px; }
+  .spec-title { margin: 24px 0 0; padding-bottom: 6px; }
   .spec-cols:not(:has(.spec-col__title)) .spec-col + .spec-col .spec__row:first-child { border-top: 0; }
 }
 

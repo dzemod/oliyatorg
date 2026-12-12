@@ -203,23 +203,24 @@ if (process.argv.includes('--client-only')) process.exit(0);
 // as the CARDS above), blurred so they don't show as stripes, with the photo feathered over them. Never upscaled: every width is below the crop's width in source pixels.
 // GRADE: the light grade that brings these to the cake / briquettes look (measured on the backdrop: ~12 % brighter,
 // a touch greener and warmer) — out = a × in + b per channel.
-// The briquettes (images/briquettes.jpeg, 2304×1728, matching the real dark charcoal-grey product) take the same crops;
-// their backdrop is darker than the set, so their own grade lifts it to the cake / oils backdrop
-// (floor ~141,156,138 -> ~176,189,164) and fades out from luminance 120 down to 60, so the briquettes keep their dark grey:
-//   briquettes-card-{800,1400,2000}    4:3, fill .62 — home card and the phone / tablet products spread (4:3); fits the source, no added backdrop
-//   briquettes-spread-{800,1400,2000}  0.85:1, fill .66, bottom-anchored (wall added above; shown at 50% 100%) — the desktop products spread (0.61–1.36:1)
+// The briquettes (images/briquettes-studio.jpeg, 2304×1728, the client's own image matching the real product: two
+// near-black husk briquettes and a pile of crushed husk) take the same crops; box = both briquettes and the husk pile.
+// Their backdrop is greyer than the set, so their own grade makes it a touch greener, to the cake / oils backdrop
+// (floor ~178,180,166 -> ~175,191,163), and fades out from luminance 100 down to 40, so the briquettes stay almost black:
+//   briquettes-card-{800,1400,2000}    4:3, fill .86 — home card and the phone / tablet product block (4:3); fits the source, no added backdrop
+//   briquettes-spread-{800,1400,2000}  0.85:1, fill .66, bottom-anchored (wall added above; shown at 50% 100%) — the desktop product block (0.6–1.36:1): the photo box is as tall as the long spec list, so the group must stay whole down to ~0.6:1
 const OILS = {
   'sunflower-oil': { box: [.135, .21, .925, .925], crops: ['card', 'spread'] },
   'rapeseed-oil': { box: [.135, .21, .89, .925], crops: ['card', 'spread'] },
   'refined-oil': { box: [.135, .21, .92, .87], crops: ['card', 'portrait'] },
-  'briquettes': { file: 'briquettes.jpeg', box: [.23, .255, .82, .88], crops: ['wide', 'square'],
-    grade: { a: [1.15, 1.12, 1.10], b: [12, 14, 12], dark: [60, 120] } },
+  'briquettes': { file: 'briquettes-studio.jpeg', box: [.09, .24, .915, .88], crops: ['wide', 'square'],
+    grade: { a: [.97, 1.03, .97], b: [2, 6, 2], dark: [40, 100] } },
 };
 const OIL_CROPS = {
   card: { suffix: '', ratio: 4 / 3, fill: .80, widths: [800, 1400, 2000] },
   spread: { suffix: '-spread', ratio: .85, fill: .78, widths: [800, 1400, 2000] },
   portrait: { suffix: '-portrait', ratio: .8, fill: .86, widths: [700, 1200, 1800] },
-  wide: { suffix: '-card', ratio: 4 / 3, fill: .62, widths: [800, 1400, 2000] },
+  wide: { suffix: '-card', ratio: 4 / 3, fill: .86, widths: [800, 1400, 2000] },
   square: { suffix: '-spread', ratio: .85, fill: .66, widths: [800, 1400, 2000], anchor: 'bottom' },
 };
 const GRADE = { a: [1.05, 1.02, .98], b: [10, 15, 10] };
@@ -283,6 +284,7 @@ for (const f of files) {
   const name = baseName(f);
   if (/^photo_d+_y$/.test(name)) continue;   // raw client exports: only the crops above are used
   if (OILS[name] || RETIRED.includes(name)) continue;
+  if (Object.values(OILS).some(o => o.file === f)) continue;   // a named OILS source (briquettes-studio.jpeg): only its crops above
   if (/\.(jpe?g|png)$/i.test(f) && name !== 'hero-poster') await photo(f, name);
   if (/\.(jpe?g|png)$/i.test(f) && CARDS[name]) await card(f, name);
   if (/\.(jpe?g|png)$/i.test(f) && SPREADS[name]) await cardFromBox(f, name, SPREADS[name], 'spread', 1, [800, 1400]);
