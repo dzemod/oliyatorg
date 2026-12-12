@@ -32,7 +32,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-cyrillic-500-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-cyrillic-600-normal.woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=161">
+  <link rel="stylesheet" href="assets/css/style.css?v=162">
   <script>
     // Decide the layout before first paint. html.is-h.is-v: the designed desktop layout (wide screens without
     // "reduce motion"), its sections stacked top to bottom. Phones, tablets and reduced motion: the plain vertical page.
@@ -48,7 +48,7 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#oil" data-i18n="ui.skip">Перейти до змісту</a>
+  <a class="skip" href="#catalog" data-i18n="ui.skip">Перейти до змісту</a>
 
   <!-- ============ HEADER ============ -->
   <header class="header" id="header">
@@ -103,16 +103,16 @@
             <div class="pp-jump__group">
               <p class="caption pp-jump__label" data-i18n="pp.g1">Олія та макуха</p>
               <ul>
-                <li><a href="#oil" data-i18n="pp.p1.name">Соняшникова олія</a></li>
-                <li><a href="#rapeseed-oil" data-i18n="pp.p5.name">Ріпакова олія</a></li>
-                <li><a href="#cake" data-i18n="pp.p2.name">Макуха соняшникова, ріпакова</a></li>
+                <li><a href="products/sunflower-oil.html" data-i18n="pp.p1.name">Соняшникова олія</a></li>
+                <li><a href="products/rapeseed-oil.html" data-i18n="pp.p5.name">Ріпакова олія</a></li>
+                <li><a href="products/cake.html" data-i18n="pp.p2.name">Макуха соняшникова, ріпакова</a></li>
                 <li><a class="pp-jump__soon" href="#refined-oil" data-i18n="pp.soon.link">Рафінована олія — незабаром</a></li>
               </ul>
             </div>
             <div class="pp-jump__group">
               <p class="caption pp-jump__label" data-i18n="pp.g2">Біопаливо</p>
               <ul>
-                <li><a href="#briquettes" data-i18n="pp.p4.name">Брикети з&nbsp;лушпиння соняшника</a></li>
+                <li><a href="products/briquettes.html" data-i18n="pp.p4.name">Брикети з&nbsp;лушпиння соняшника</a></li>
               </ul>
             </div>
           </div>
@@ -125,138 +125,74 @@
         </figure>
       </section>
 
-      <!-- 2. PRODUCTS — spreads in the hero list order: the 4:5 photo on 6 columns (alternating left / right), the content on 5 columns,
-           centred against it. Texts: brief.txt (points 1 and 8) and the product pages of oliyatorg.ua (/produktsiya/…:
-           podsolnechnoe-maslo, zhmyh, biotoplivo/granuly-…, biotoplivo/brikety-…); EN translated from them (the old site has
-           no EN pages). Certificates only where the certificate's own scope names the product (assets/certificates/certificates.json).
-           "Запит співпраці" opens the contact form with "Мене цікавить: <product>." in the message (main.js). -->
-
-      <!-- 2.1 Sunflower oil — the types: oliyatorg.ua/produktsiya/podsolnechnoe-maslo/ -->
-      <!-- TODO: from client — technical specifications (e.g. acid value, moisture, colour), packaging -->
-      <section class="panel spread" id="oil" data-tone="base" aria-labelledby="p1-title">
-        <figure class="spread__media" data-reveal>
-          <picture>
-            <source media="(min-width: 1024px)" type="image/webp" sizes="40vw" srcset="assets/img/sunflower-oil-spread-800.webp 800w, assets/img/sunflower-oil-spread-1400.webp 1400w, assets/img/sunflower-oil-spread-2000.webp 2000w">
-            <source media="(min-width: 1024px)" sizes="40vw" srcset="assets/img/sunflower-oil-spread-800.jpg 800w, assets/img/sunflower-oil-spread-1400.jpg 1400w, assets/img/sunflower-oil-spread-2000.jpg 2000w">
-            <source type="image/webp" sizes="100vw" srcset="assets/img/sunflower-oil-800.webp 800w, assets/img/sunflower-oil-1400.webp 1400w, assets/img/sunflower-oil-2000.webp 2000w">
-            <img src="assets/img/sunflower-oil-1400.jpg" sizes="100vw" srcset="assets/img/sunflower-oil-800.jpg 800w, assets/img/sunflower-oil-1400.jpg 1400w, assets/img/sunflower-oil-2000.jpg 2000w" alt="Пляшка і скляна мисочка золотистої соняшникової олії, кошик соняшника та насіння на світло-зеленому тлі" data-i18n-attr="alt:alt.sunflowerOil" width="1400" height="1050" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-        <div class="spread__body" data-reveal>
-          <p class="caption spread__meta" data-i18n="products.c1.meta">Олія / подвійне пресування</p>
-          <h2 class="spread__title" id="p1-title" data-i18n="pp.p1.name">Соняшникова олія</h2>
-          <p class="spread__text" data-i18n="pp.p1.desc">Отримуємо з&nbsp;насіння соняшнику технологією подвійного механічного віджиму, без&nbsp;застосування хімічних розчинників. Двоетапний процес пресування зберігає природні властивості сировини.</p>
-          <div class="spec-cols" style="--rows: 5">
-            <div class="spec-col">
-              <span class="spec-col__title" aria-hidden="true"></span>
-              <dl class="spec">
-                <div class="spec__row"><dt data-i18n="pp.k.raw">Сировина</dt><dd data-i18n="pp.v.sun">Насіння соняшнику</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.tech">Технологія</dt><dd data-i18n="pp.v.press">Подвійне механічне пресування</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.solv">Хімічні розчинники</dt><dd data-i18n="pp.v.none">Не&nbsp;застосовуються</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.certs">Сертифікати</dt><dd><a href="certificates.html">ISO 22000 · Organic EU · Halal · Kosher</a></dd></div>
-              </dl>
-            </div>
-            <div class="spec-col">
-              <p class="caption spec-col__title" data-i18n="pp.types">Види олії</p>
-              <dl class="spec">
-                <div class="spec__row"><dt data-i18n="pp.k.linoleic">Лінолева</dt><dd data-i18n="pp.v.crude">Сира</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.oleic">Високоолеїнова</dt><dd data-i18n="pp.v.crude">Сира</dd></div>
-              </dl>
-            </div>
-          </div>
-          <p class="spread__note" data-i18n="pp.note">Якісні показники, обсяги, умови та&nbsp;терміни поставки запитуйте в&nbsp;наших фахівців.</p>
-          <a class="btn spread__cta" href="contacts.html?product=%D0%A1%D0%BE%D0%BD%D1%8F%D1%88%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%BE%D0%BB%D1%96%D1%8F#form" data-product="pp.p1.name">
-            <span data-i18n="pp.cta">Запит співпраці</span>
-            <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-          </a>
+      <!-- 2. PRODUCTS — a card per product (photo, label, name, "Детальніше"), each linking to its own page
+           (products/<name>.html), grouped as in the hero list -->
+      <section class="panel pr pp-list" id="catalog" data-tone="base" aria-labelledby="g1-title">
+        <div class="pp-group">
+          <h2 class="pp-group__title" id="g1-title" data-reveal data-i18n="pp.g1">Олія та макуха</h2>
+          <ul class="pcards">
+          <li class="pcard" data-reveal>
+            <a class="pcard__link" href="products/sunflower-oil.html">
+              <figure class="pcard__media">
+                <picture>
+                  <source type="image/webp" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="assets/img/sunflower-oil-800.webp 800w, assets/img/sunflower-oil-1400.webp 1400w, assets/img/sunflower-oil-2000.webp 2000w">
+                  <img src="assets/img/sunflower-oil-800.jpg" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="assets/img/sunflower-oil-800.jpg 800w, assets/img/sunflower-oil-1400.jpg 1400w, assets/img/sunflower-oil-2000.jpg 2000w" alt="Пляшка і скляна мисочка золотистої соняшникової олії, кошик соняшника та насіння на світло-зеленому тлі" data-i18n-attr="alt:alt.sunflowerOil" width="800" height="600" loading="lazy" decoding="async">
+                </picture>
+              </figure>
+              <p class="caption pcard__meta" data-i18n="products.c1.meta">Олія / подвійне пресування</p>
+              <h3 class="pcard__title" data-i18n="pp.p1.name">Соняшникова олія</h3>
+              <span class="pcard__more"><span data-i18n="pp.more">Детальніше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li class="pcard" data-reveal>
+            <a class="pcard__link" href="products/rapeseed-oil.html">
+              <figure class="pcard__media">
+                <picture>
+                  <source type="image/webp" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="assets/img/rapeseed-oil-800.webp 800w, assets/img/rapeseed-oil-1400.webp 1400w, assets/img/rapeseed-oil-2000.webp 2000w">
+                  <img src="assets/img/rapeseed-oil-800.jpg" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="assets/img/rapeseed-oil-800.jpg 800w, assets/img/rapeseed-oil-1400.jpg 1400w, assets/img/rapeseed-oil-2000.jpg 2000w" alt="Пляшка і скляна мисочка бурштинової ріпакової олії, гілочка жовтих квітів ріпаку та насіння ріпаку" data-i18n-attr="alt:alt.rapeseedOil" width="800" height="600" loading="lazy" decoding="async">
+                </picture>
+              </figure>
+              <p class="caption pcard__meta" data-i18n="pp.p5.meta">Олія / подвійне пресування</p>
+              <h3 class="pcard__title" data-i18n="pp.p5.name">Ріпакова олія</h3>
+              <span class="pcard__more"><span data-i18n="pp.more">Детальніше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li class="pcard" data-reveal>
+            <a class="pcard__link" href="products/cake.html">
+              <figure class="pcard__media">
+                <picture>
+                  <source type="image/webp" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="assets/img/product-cake-card-800.webp 800w, assets/img/product-cake-card-1400.webp 1400w, assets/img/product-cake-card-2000.webp 2000w">
+                  <img src="assets/img/product-cake-card-800.jpg" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="assets/img/product-cake-card-800.jpg 800w, assets/img/product-cake-card-1400.jpg 1400w, assets/img/product-cake-card-2000.jpg 2000w" alt="Соняшникова макуха в керамічній мисці" data-i18n-attr="alt:alt.meal" width="800" height="400" loading="lazy" decoding="async">
+                </picture>
+              </figure>
+              <p class="caption pcard__meta" data-i18n="products.c2.meta">Макуха / для кормів тварин</p>
+              <h3 class="pcard__title" data-i18n="pp.p2.name">Макуха соняшникова, ріпакова</h3>
+              <span class="pcard__more"><span data-i18n="pp.more">Детальніше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          </ul>
+        </div>
+        <div class="pp-group">
+          <h2 class="pp-group__title" data-reveal data-i18n="pp.g2">Біопаливо</h2>
+          <ul class="pcards">
+          <li class="pcard" data-reveal>
+            <a class="pcard__link" href="products/briquettes.html">
+              <figure class="pcard__media">
+                <picture>
+                  <source type="image/webp" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="assets/img/briquettes-card-800.webp 800w, assets/img/briquettes-card-1400.webp 1400w, assets/img/briquettes-card-2000.webp 2000w">
+                  <img src="assets/img/briquettes-card-800.jpg" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="assets/img/briquettes-card-800.jpg 800w, assets/img/briquettes-card-1400.jpg 1400w, assets/img/briquettes-card-2000.jpg 2000w" alt="Два майже чорні паливні брикети з дробленого лушпиння соняшнику та невелика купка лушпиння поруч" data-i18n-attr="alt:alt.briquettes" width="800" height="600" loading="lazy" decoding="async">
+                </picture>
+              </figure>
+              <p class="caption pcard__meta" data-i18n="products.c4.meta">Біопаливо / з&nbsp;лушпиння соняшника</p>
+              <h3 class="pcard__title" data-i18n="pp.p4.name">Брикети з&nbsp;лушпиння соняшника</h3>
+              <span class="pcard__more"><span data-i18n="pp.more">Детальніше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          </ul>
         </div>
       </section>
 
-      <!-- 2.1b Rapeseed oil — the same structure as the sunflower oil spread; the texts and the specs: the client's brief
-           (2026-12-04). Photo: the home page "Олія ріпакова" card. -->
-      <section class="panel spread spread--flip" id="rapeseed-oil" data-tone="base" aria-labelledby="p5-title">
-        <figure class="spread__media" data-reveal>
-          <picture>
-            <source media="(min-width: 1024px)" type="image/webp" sizes="40vw" srcset="assets/img/rapeseed-oil-spread-800.webp 800w, assets/img/rapeseed-oil-spread-1400.webp 1400w, assets/img/rapeseed-oil-spread-2000.webp 2000w">
-            <source media="(min-width: 1024px)" sizes="40vw" srcset="assets/img/rapeseed-oil-spread-800.jpg 800w, assets/img/rapeseed-oil-spread-1400.jpg 1400w, assets/img/rapeseed-oil-spread-2000.jpg 2000w">
-            <source type="image/webp" sizes="100vw" srcset="assets/img/rapeseed-oil-800.webp 800w, assets/img/rapeseed-oil-1400.webp 1400w, assets/img/rapeseed-oil-2000.webp 2000w">
-            <img src="assets/img/rapeseed-oil-1400.jpg" sizes="100vw" srcset="assets/img/rapeseed-oil-800.jpg 800w, assets/img/rapeseed-oil-1400.jpg 1400w, assets/img/rapeseed-oil-2000.jpg 2000w" alt="Пляшка і скляна мисочка бурштинової ріпакової олії, гілочка жовтих квітів ріпаку та насіння ріпаку" data-i18n-attr="alt:alt.rapeseedOil" width="1400" height="1050" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-        <div class="spread__body" data-reveal>
-          <p class="caption spread__meta" data-i18n="pp.p5.meta">Олія / подвійне пресування</p>
-          <h2 class="spread__title" id="p5-title" data-i18n="pp.p5.name">Ріпакова олія</h2>
-          <p class="spread__text" data-i18n="pp.p5.desc">Отримуємо з&nbsp;насіння ріпаку технологією подвійного механічного віджиму, без&nbsp;застосування хімічних розчинників. Двоетапний процес пресування зберігає природні властивості сировини.</p>
-          <div class="spec-cols" style="--rows: 5">
-            <div class="spec-col">
-              <span class="spec-col__title" aria-hidden="true"></span>
-              <dl class="spec">
-                <div class="spec__row"><dt data-i18n="pp.k.raw">Сировина</dt><dd data-i18n="pp.v.rape">Насіння ріпаку</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.tech">Технологія</dt><dd data-i18n="pp.v.press">Подвійне механічне пресування</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.solv">Хімічні розчинники</dt><dd data-i18n="pp.v.none">Не&nbsp;застосовуються</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.certs">Сертифікати</dt><dd><a href="certificates.html">ISO 22000 · Organic EU · Halal · Kosher</a></dd></div>
-              </dl>
-            </div>
-            <div class="spec-col">
-              <p class="caption spec-col__title" data-i18n="pp.types">Види олії</p>
-              <dl class="spec">
-                <div class="spec__row"><dt data-i18n="pp.k.linoleic">Лінолева</dt><dd data-i18n="pp.v.crude">Сира</dd></div>
-              </dl>
-            </div>
-          </div>
-          <p class="spread__note" data-i18n="pp.note">Якісні показники, обсяги, умови та&nbsp;терміни поставки запитуйте в&nbsp;наших фахівців.</p>
-          <a class="btn spread__cta" href="contacts.html?product=%D0%A0%D1%96%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%BE%D0%BB%D1%96%D1%8F#form" data-product="pp.p5.name">
-            <span data-i18n="pp.cta">Запит співпраці</span>
-            <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-          </a>
-        </div>
-      </section>
-
-      <!-- 2.2 Sunflower and rapeseed cake — the quality parameters (sunflower cake): oliyatorg.ua/produktsiya/zhmyh/ -->
-      <!-- TODO: from client — quality parameters of the rapeseed cake, form (flakes / pellets), packaging -->
-      <section class="panel spread" id="cake" data-tone="base" aria-labelledby="p2-title">
-        <figure class="spread__media" data-reveal>
-          <picture>
-            <source media="(min-width: 1024px)" type="image/webp" sizes="40vw" srcset="assets/img/product-cake-spread-800.webp 800w, assets/img/product-cake-spread-1400.webp 1400w">
-            <source media="(min-width: 1024px)" sizes="40vw" srcset="assets/img/product-cake-spread-800.jpg 800w, assets/img/product-cake-spread-1400.jpg 1400w">
-            <source type="image/webp" sizes="100vw" srcset="assets/img/product-cake-card-800.webp 800w, assets/img/product-cake-card-1400.webp 1400w, assets/img/product-cake-card-2000.webp 2000w">
-            <img src="assets/img/product-cake-card-1400.jpg" sizes="100vw" srcset="assets/img/product-cake-card-800.jpg 800w, assets/img/product-cake-card-1400.jpg 1400w, assets/img/product-cake-card-2000.jpg 2000w" alt="Соняшникова макуха в керамічній мисці" data-i18n-attr="alt:alt.meal" width="1400" height="700" style="--pos: 50% 100%" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-        <div class="spread__body" data-reveal>
-          <p class="caption spread__meta" data-i18n="products.c2.meta">Макуха / для кормів тварин</p>
-          <h2 class="spread__title" id="p2-title" data-i18n="pp.p2.name">Макуха соняшникова, ріпакова</h2>
-          <p class="spread__text" data-i18n="pp.p2.desc">Цінна макуха, яку ми&nbsp;отримуємо під&nbsp;час двоетапного пресування насіння соняшнику та&nbsp;ріпаку, без&nbsp;хімічних розчинників. Макуху соняшника виробляємо органічну та&nbsp;неорганічну.</p>
-          <div class="spec-cols" style="--rows: 5">
-            <div class="spec-col">
-              <span class="spec-col__title" aria-hidden="true"></span>
-              <dl class="spec">
-                <div class="spec__row"><dt data-i18n="pp.k.raw">Сировина</dt><dd data-i18n="pp.v.sunRape">Насіння соняшнику та&nbsp;ріпаку</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.tech">Технологія</dt><dd data-i18n="pp.v.press">Подвійне механічне пресування</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.certs">Сертифікати</dt><dd><a href="certificates.html">ISO 22000 · Organic EU · Halal · Kosher&nbsp;· GMP+&nbsp;FSA</a></dd></div>
-                <div class="spec__row"><dt data-i18n="pp.use">Застосування</dt><dd data-i18n="pp.use.feed">Поживний компонент кормів для&nbsp;тварин.</dd></div>
-              </dl>
-            </div>
-            <div class="spec-col">
-              <p class="caption spec-col__title" data-i18n="pp.quality.sun">Якісні показники макухи соняшникової</p>
-              <dl class="spec">
-                <div class="spec__row"><dt data-i18n="pp.k.protein">Протеїн</dt><dd data-i18n="pp.v.protein">не&nbsp;менше 32,0&nbsp;%</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.fat">Жир</dt><dd data-i18n="pp.v.fat">не&nbsp;менше 7,0&nbsp;%</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.fibre">Клітковина</dt><dd data-i18n="pp.v.fibre">не&nbsp;більше 21,0&nbsp;%</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.moist">Волога</dt><dd data-i18n="pp.v.moist">не&nbsp;більше 9,0&nbsp;%</dd></div>
-              </dl>
-            </div>
-          </div>
-          <p class="spread__note spec-cols__note" data-i18n="pp.quality.basis">Протеїн, жир і&nbsp;клітковина — у&nbsp;перерахунку на&nbsp;сиру речовину.</p>
-          <p class="spread__note" data-i18n="pp.note">Якісні показники, обсяги, умови та&nbsp;терміни поставки запитуйте в&nbsp;наших фахівців.</p>
-          <a class="btn spread__cta" href="contacts.html?product=%D0%9C%D0%B0%D0%BA%D1%83%D1%85%D0%B0%20%D1%81%D0%BE%D0%BD%D1%8F%D1%88%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%2C%20%D1%80%D1%96%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0#form" data-product="pp.p2.name">
-            <span data-i18n="pp.cta">Запит співпраці</span>
-            <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-          </a>
-        </div>
-      </section>
-
-      <!-- 2.1a Refined oil — coming soon: the plant is building its own refinery (client's wording). The light oil photo (4:5) on
+      <!-- 3. Refined oil — coming soon: the plant is building its own refinery (client's wording). The light oil photo (4:5) on
            the right (.spread--flip) with a "coming soon" tag, the text and a three-step progress line (project — construction — launch) on the
            left, on --surface. The button opens the contact form with "Мене цікавить: Рафінована олія." (data-product, main.js). -->
       <section class="panel spread spread--flip soon" id="refined-oil" data-tone="surface" aria-labelledby="soon-title">
@@ -285,54 +221,8 @@
         </div>
       </section>
 
-      <!-- 2.3 Sunflower husk briquettes — the text: oliyatorg.ua/produktsiya/biotoplivo/brikety-iz-luzgi-podsolnechnika/ and the
-           client (2026-12-12: crushed husk, no additives); the quality indicators: the client's figures (2026-12-12), exact
-           values. Desktop: the nine indicators in two columns of rows under their title. -->
-      <section class="panel spread" id="briquettes" data-tone="base" aria-labelledby="p4-title">
-        <figure class="spread__media" data-reveal>
-          <picture>
-            <source media="(min-width: 1024px)" type="image/webp" sizes="40vw" srcset="assets/img/briquettes-spread-800.webp 800w, assets/img/briquettes-spread-1400.webp 1400w, assets/img/briquettes-spread-2000.webp 2000w">
-            <source media="(min-width: 1024px)" sizes="40vw" srcset="assets/img/briquettes-spread-800.jpg 800w, assets/img/briquettes-spread-1400.jpg 1400w, assets/img/briquettes-spread-2000.jpg 2000w">
-            <source type="image/webp" sizes="100vw" srcset="assets/img/briquettes-card-800.webp 800w, assets/img/briquettes-card-1400.webp 1400w, assets/img/briquettes-card-2000.webp 2000w">
-            <img src="assets/img/briquettes-card-1400.jpg" sizes="100vw" srcset="assets/img/briquettes-card-800.jpg 800w, assets/img/briquettes-card-1400.jpg 1400w, assets/img/briquettes-card-2000.jpg 2000w" alt="Два майже чорні паливні брикети з дробленого лушпиння соняшнику та невелика купка лушпиння поруч" data-i18n-attr="alt:alt.briquettes" width="1400" height="1050" style="--pos: 50% 100%" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-        <div class="spread__body" data-reveal>
-          <p class="caption spread__meta" data-i18n="products.c4.meta">Біопаливо / з&nbsp;лушпиння соняшника</p>
-          <h2 class="spread__title" id="p4-title" data-i18n="pp.p4.name">Брикети з&nbsp;лушпиння соняшника</h2>
-          <p class="spread__text" data-i18n="pp.p4.desc">Виробляємо та&nbsp;реалізуємо паливні брикети з&nbsp;дробленого лушпиння соняшнику без&nbsp;будь-яких домішок. Горять із&nbsp;мінімальною кількістю диму та&nbsp;замінюють вугілля й&nbsp;дрова без&nbsp;модернізації котлів і&nbsp;печей.</p>
-          <dl class="spec">
-            <div class="spec__row"><dt data-i18n="pp.k.raw">Сировина</dt><dd data-i18n="pp.v.huskCrushed">Дроблене лушпиння соняшнику, без&nbsp;домішок</dd></div>
-          </dl>
-          <p class="caption spec-title" data-i18n="pp.quality">Якісні показники</p>
-          <div class="spec-cols" style="--rows: 5">
-            <div class="spec-col">
-              <dl class="spec">
-                <div class="spec__row"><dt data-i18n="pp.k.bMoist">Загальна волога</dt><dd data-i18n="pp.v.bMoist">7,3&nbsp;%</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.bAsh">Зольність (на&nbsp;суху масу)</dt><dd data-i18n="pp.v.bAsh">2,6&nbsp;%</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.bSulfur">Масова частка загальної сірки</dt><dd data-i18n="pp.v.bSulfur">0,04&nbsp;%</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.bVolatile">Вихід летких речовин</dt><dd data-i18n="pp.v.bVolatile">76,3&nbsp;%</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.bNcv">Нижча теплота згоряння (робоча маса)</dt><dd data-i18n="pp.v.bNcv"><span class="nw">4340&nbsp;ккал/кг</span> <span class="nw">(18,17&nbsp;МДж/кг)</span></dd></div>
-              </dl>
-            </div>
-            <div class="spec-col">
-              <dl class="spec">
-                <div class="spec__row"><dt data-i18n="pp.k.bGcv">Вища теплота згоряння (суха беззольна маса)</dt><dd data-i18n="pp.v.bGcv"><span class="nw">5123&nbsp;ккал/кг</span> <span class="nw">(21,45&nbsp;МДж/кг)</span></dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.bDurab">Механічна міцність</dt><dd data-i18n="pp.v.bDurab">95,8&nbsp;%</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.bDiam">Середній діаметр</dt><dd data-i18n="pp.v.bDiam">88,2&nbsp;мм</dd></div>
-                <div class="spec__row"><dt data-i18n="pp.k.bLen">Середня довжина</dt><dd data-i18n="pp.v.bLen">287,7&nbsp;мм</dd></div>
-              </dl>
-            </div>
-          </div>
-          <p class="spread__note" data-i18n="pp.note">Якісні показники, обсяги, умови та&nbsp;терміни поставки запитуйте в&nbsp;наших фахівців.</p>
-          <a class="btn spread__cta" href="contacts.html?product=%D0%91%D1%80%D0%B8%D0%BA%D0%B5%D1%82%D0%B8%20%D0%B7%20%D0%BB%D1%83%D1%88%D0%BF%D0%B8%D0%BD%D0%BD%D1%8F%20%D1%81%D0%BE%D0%BD%D1%8F%D1%88%D0%BD%D0%B8%D0%BA%D0%B0#form" data-product="pp.p4.name">
-            <span data-i18n="pp.cta">Запит співпраці</span>
-            <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-          </a>
-        </div>
-      </section>
 
-      <!-- 3. CONTACTS + FOOTER (the same as on the home page) — the gold partnership call with its photo, contacts and footer -->
+      <!-- 4. CONTACTS + FOOTER (the same as on the home page) — the gold partnership call with its photo, contacts and footer -->
       <section class="panel contacts" id="contacts" data-tone="surface" aria-labelledby="contacts-title">
         <div class="contacts__cta" data-tone="gold">
           <div class="contacts__photo" aria-hidden="true">
@@ -386,8 +276,8 @@
     </main>
   </div>
 
-  <script src="assets/js/i18n.js?v=51"></script>
+  <script src="assets/js/i18n.js?v=52"></script>
   <!-- the fades are CSS transitions: no animation library -->
-  <script src="assets/js/main.js?v=56"></script>
+  <script src="assets/js/main.js?v=57"></script>
 </body>
 </html>

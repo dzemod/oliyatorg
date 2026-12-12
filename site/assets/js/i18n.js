@@ -10,6 +10,14 @@ window.I18N = {
     'meta.desc': 'Oliyatorg is a Ukrainian producer and exporter of sunflower oil. Natural processing, double pressing and ESG principles.',
     'meta.productsTitle': 'Products — Oliyatorg',
     'meta.productsDesc': 'Oliyatorg products: sunflower oil, sunflower and rapeseed cake, and sunflower husk briquettes. Solvent-free double pressing.',
+    'meta.pSun.title': 'Sunflower oil — Oliyatorg',
+    'meta.pSun.desc': 'Crude sunflower oil, double mechanically pressed without solvents: linoleic and high-oleic. ISO 22000, Organic EU, Halal, Kosher.',
+    'meta.pRape.title': 'Rapeseed oil — Oliyatorg',
+    'meta.pRape.desc': 'Crude rapeseed oil, double mechanically pressed without solvents. ISO 22000, Organic EU, Halal, Kosher.',
+    'meta.pCake.title': 'Sunflower and rapeseed cake — Oliyatorg',
+    'meta.pCake.desc': 'Sunflower and rapeseed cake from double pressing without solvents, a nutritious ingredient in animal feed. Sunflower cake: min. 32% protein, min. 7% fat.',
+    'meta.pBriq.title': 'Sunflower husk briquettes — Oliyatorg',
+    'meta.pBriq.desc': 'Fuel briquettes made from crushed sunflower husk with no additives: net calorific value 4340 kcal/kg, ash 2.6%, sulfur 0.04%.',
 
     'ui.skip': 'Skip to content',
     'ui.home': 'Oliyatorg home page',
@@ -69,8 +77,11 @@ window.I18N = {
 
     // products.html
     'pp.lead': 'Guided by ESG principles, we use modern double-pressing technology to produce high-quality vegetable oils and valuable by-products without solvent extraction.',
+    'ui.crumbs': 'Breadcrumbs',
     'pp.g1': 'Oil and cake',
     'pp.g2': 'Biofuel',
+    'pp.more': 'Learn more',
+    'pp.other': 'Other products',
     'pp.p1.name': 'Sunflower oil',
     'pp.p2.name': 'Sunflower and rapeseed cake',
     'pp.p5.name': 'Rapeseed oil',

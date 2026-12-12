@@ -1550,6 +1550,48 @@ html.fade .panel.spread:not(.in) .rv { opacity: 0; transform: translateY(24px); 
 .pp-hero .pr-hero__media img { object-fit: contain; object-position: 50% 50%; mix-blend-mode: lighten; }
 
 /* =========================================================================
+   Product pages (products/<name>.html): breadcrumbs, then the product block (the products page spread, moved as is:
+   photo left on desktop, on top on phones), "Інша продукція" (cards of the other three products), the partnership
+   call and footer. The products page (products.html) shows the same cards, grouped, linking to these pages.
+   ========================================================================= */
+.panel.spread--page { padding-top: calc(var(--header-h) + 24px); padding-bottom: var(--pp-gap); }
+.crumbs { margin-bottom: 24px; }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--text-muted); }
+.crumbs a { color: var(--text-muted); border-bottom: 1px solid var(--line); transition: color .2s ease, border-color .2s ease; }
+.crumbs a:hover { color: var(--accent); border-color: var(--accent); }
+.crumbs [aria-current] { color: var(--text); }
+
+/* product cards: a 4:3 photo, the label, the name and "Детальніше" — 1 column on phones, 2 on tablets, 3 on desktop */
+.pcards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.pcard__link { display: block; }
+.pcard__media { overflow: hidden; aspect-ratio: 4 / 3; }
+.pcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.pcard__link:hover .pcard__media img { transform: scale(1.04); }
+.pcard__meta { margin-top: 20px; }
+.pcard__title { margin-top: 8px; font: 500 24px/1.15 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.pcard__more { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.pcard__more svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform .3s var(--ease); }
+.pcard__link:hover .pcard__more svg { transform: translateX(4px); }
+
+/* products page: the two groups ("Олія та макуха", "Біопаливо") */
+.pp-group + .pp-group { margin-top: 64px; }
+.pp-group__title { margin-bottom: 32px; font: 400 clamp(28px, 7.5vw, 36px)/1.08 var(--display); letter-spacing: -.02em; }
+
+@media (min-width: 640px) {
+  .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px var(--gap); }
+}
+@media (min-width: 1024px) {
+  .pcards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pp-group + .pp-group { margin-top: clamp(64px, 9vh, 112px); }
+  .pp-group__title { margin-bottom: clamp(32px, 4vh, 48px); font-size: clamp(30px, 3.6vh, 44px); }
+
+  html.is-v .panel.spread--page { grid-template-rows: auto auto; padding-top: calc(var(--header-h) + clamp(32px, 5vh, 56px)); padding-bottom: var(--pp-gap); }
+  .spread--page .crumbs { grid-column: 1 / -1; grid-row: 1; margin-bottom: clamp(24px, 4vh, 40px); }
+  .spread--page .spread__media, .spread--page .spread__body { grid-row: 2; }
+}
+
+/* =========================================================================
    Production page (production.html) — vertical on every screen. The hero is the products page hero (.pp-hero);
    then Gallery (base), Process (surface), Technologies (base), Standards (surface), the partnership call and footer.
    Section heads: the shared label and heading style (label → heading 16px, heading clamp(48px, 6.4vh, 88px)).

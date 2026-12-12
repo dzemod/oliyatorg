@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.pRape.title">Ріпакова олія — Оліяторг</title>
+  <meta name="description" data-i18n-attr="content:meta.pRape.desc" content="Сира ріпакова олія подвійного механічного пресування без хімічних розчинників. ISO 22000, Organic EU, Halal, Kosher.">
+  <meta name="theme-color" content="#0A1220">
+  <!-- link previews (Telegram, Viber, Facebook, LinkedIn, X) -->
+  <!-- TODO: confirm with client — the final domain; then move og:image / twitter:image to it (absolute URLs: Facebook and LinkedIn require them) -->
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Оліяторг">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" data-i18n-attr="content:meta.pRape.title" content="Ріпакова олія — Оліяторг">
+  <meta property="og:description" data-i18n-attr="content:meta.pRape.desc" content="Сира ріпакова олія подвійного механічного пресування без хімічних розчинників. ISO 22000, Organic EU, Halal, Kosher.">
+  <meta property="og:image" content="https://oliyatorg.vercel.app/assets/img/rapeseed-oil-1400.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="1050">
+  <meta property="og:image:alt" data-i18n-attr="content:alt.rapeseedOil" content="Пляшка і скляна мисочка бурштинової ріпакової олії, гілочка жовтих квітів ріпаку та насіння ріпаку">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://oliyatorg.vercel.app/assets/img/rapeseed-oil-1400.jpg">
+  <link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- fonts are self-hosted Google Fonts (assets/fonts, @font-face in style.css): Inter Tight for headings and numbers,
+       Inter for the rest. Every Cyrillic face is preloaded (≈7 KB each), so the first screen never swaps after it has painted -->
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-cyrillic-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-cyrillic-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-cyrillic-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-cyrillic-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-cyrillic-600-normal.woff2" crossorigin>
+
+  <link rel="stylesheet" href="../assets/css/style.css?v=162">
+  <script>
+    // Decide the layout before first paint. html.is-h.is-v: the designed desktop layout (wide screens without
+    // "reduce motion"), its sections stacked top to bottom. Phones, tablets and reduced motion: the plain vertical page.
+    document.documentElement.classList.add('js');
+    if (matchMedia('(min-width: 1024px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('is-h', 'is-v');
+    }
+    // animated elements wait hidden for main.js (html.anim); if it never takes over, show everything after 3 s
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anim');
+      setTimeout(function () { if (!window.__anim) document.documentElement.classList.remove('anim'); }, 3000);
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#product" data-i18n="ui.skip">Перейти до змісту</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <a class="header__logo" href="../" aria-label="Оліяторг — на головну" data-i18n-attr="aria-label:ui.home">
+      <!-- LOGO: the client's logo without the white outline around the petals (brand_assets/logo-no-outline-200.png, made by tools/remove_logo_outline.mjs from original-logo-200.png), only resized. -->
+      <picture>
+        <source type="image/webp" srcset="../assets/brand/logo-64.webp 1x, ../assets/brand/logo-128.webp 2x">
+        <img class="logo" src="../assets/brand/logo-64.png" srcset="../assets/brand/logo-64.png 1x, ../assets/brand/logo-128.png 2x" alt="Оліяторг" data-i18n-attr="alt:ui.logo" width="64" height="64">
+      </picture>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Головне меню" data-i18n-attr="aria-label:ui.menu">
+      <ul class="nav__list">
+        <li><a href="../" data-i18n="nav.home">Головна</a></li>
+        <li><a href="../products.html" aria-current="page" data-i18n="nav.products">Продукція</a></li>
+        <li><a href="../production.html" data-i18n="nav.production">Виробництво</a></li>
+        <li><a href="../certificates.html" data-i18n="nav.certificates">Сертифікати</a></li>
+        <li><a href="../contacts.html" data-i18n="nav.contacts">Контакти</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Мова сайту" data-i18n-attr="aria-label:ui.lang">
+        <button type="button" class="lang__btn" data-lang="uk" aria-pressed="true">UA</button>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+
+    <!-- phones and tablets: the language switch next to the burger (desktop: the one in the menu) -->
+    <div class="lang header__lang" role="group" aria-label="Мова сайту" data-i18n-attr="aria-label:ui.lang">
+      <button type="button" class="lang__btn" data-lang="uk" aria-pressed="true">UA</button>
+      <span class="lang__sep" aria-hidden="true">/</span>
+      <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Відкрити меню" data-i18n-attr="aria-label:ui.openMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ============ PAGE ============ -->
+  <div class="scroller" id="top">
+    <main class="track" id="track">
+
+      <!-- 1. PRODUCT — breadcrumbs, then the product block (photo + content), moved as is from the products page.
+           Texts: brief.txt and the product pages of oliyatorg.ua; certificates only where the certificate's own scope names
+           the product. "Запит співпраці" opens the contact form with "Мене цікавить: <product>." in the message (main.js). -->
+      <!-- 2.1b Rapeseed oil — the same structure as the sunflower oil spread; the texts and the specs: the client's brief
+           (2026-12-04). Photo: the home page "Олія ріпакова" card. -->
+      <section class="panel spread spread--page" id="product" data-tone="base" aria-labelledby="p5-title">
+        <nav class="crumbs" aria-label="Навігаційний ланцюжок" data-i18n-attr="aria-label:ui.crumbs" data-reveal>
+          <ol>
+            <li><a href="../products.html" data-i18n="nav.products">Продукція</a></li>
+            <li aria-current="page" data-i18n="pp.p5.name">Ріпакова олія</li>
+          </ol>
+        </nav>
+        <figure class="spread__media" data-reveal>
+          <picture>
+            <source media="(min-width: 1024px)" type="image/webp" sizes="40vw" srcset="../assets/img/rapeseed-oil-spread-800.webp 800w, ../assets/img/rapeseed-oil-spread-1400.webp 1400w, ../assets/img/rapeseed-oil-spread-2000.webp 2000w">
+            <source media="(min-width: 1024px)" sizes="40vw" srcset="../assets/img/rapeseed-oil-spread-800.jpg 800w, ../assets/img/rapeseed-oil-spread-1400.jpg 1400w, ../assets/img/rapeseed-oil-spread-2000.jpg 2000w">
+            <source type="image/webp" sizes="100vw" srcset="../assets/img/rapeseed-oil-800.webp 800w, ../assets/img/rapeseed-oil-1400.webp 1400w, ../assets/img/rapeseed-oil-2000.webp 2000w">
+            <img src="../assets/img/rapeseed-oil-1400.jpg" sizes="100vw" srcset="../assets/img/rapeseed-oil-800.jpg 800w, ../assets/img/rapeseed-oil-1400.jpg 1400w, ../assets/img/rapeseed-oil-2000.jpg 2000w" alt="Пляшка і скляна мисочка бурштинової ріпакової олії, гілочка жовтих квітів ріпаку та насіння ріпаку" data-i18n-attr="alt:alt.rapeseedOil" width="1400" height="1050" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="spread__body" data-reveal>
+          <p class="caption spread__meta" data-i18n="pp.p5.meta">Олія / подвійне пресування</p>
+          <h1 class="spread__title" id="p5-title" data-i18n="pp.p5.name">Ріпакова олія</h1>
+          <p class="spread__text" data-i18n="pp.p5.desc">Отримуємо з&nbsp;насіння ріпаку технологією подвійного механічного віджиму, без&nbsp;застосування хімічних розчинників. Двоетапний процес пресування зберігає природні властивості сировини.</p>
+          <div class="spec-cols" style="--rows: 5">
+            <div class="spec-col">
+              <span class="spec-col__title" aria-hidden="true"></span>
+              <dl class="spec">
+                <div class="spec__row"><dt data-i18n="pp.k.raw">Сировина</dt><dd data-i18n="pp.v.rape">Насіння ріпаку</dd></div>
+                <div class="spec__row"><dt data-i18n="pp.k.tech">Технологія</dt><dd data-i18n="pp.v.press">Подвійне механічне пресування</dd></div>
+                <div class="spec__row"><dt data-i18n="pp.k.solv">Хімічні розчинники</dt><dd data-i18n="pp.v.none">Не&nbsp;застосовуються</dd></div>
+                <div class="spec__row"><dt data-i18n="pp.k.certs">Сертифікати</dt><dd><a href="../certificates.html">ISO 22000 · Organic EU · Halal · Kosher</a></dd></div>
+              </dl>
+            </div>
+            <div class="spec-col">
+              <p class="caption spec-col__title" data-i18n="pp.types">Види олії</p>
+              <dl class="spec">
+                <div class="spec__row"><dt data-i18n="pp.k.linoleic">Лінолева</dt><dd data-i18n="pp.v.crude">Сира</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="spread__note" data-i18n="pp.note">Якісні показники, обсяги, умови та&nbsp;терміни поставки запитуйте в&nbsp;наших фахівців.</p>
+          <a class="btn spread__cta" href="../contacts.html?product=%D0%A0%D1%96%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%BE%D0%BB%D1%96%D1%8F#form" data-product="pp.p5.name">
+            <span data-i18n="pp.cta">Запит співпраці</span>
+            <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. OTHER PRODUCTS — cards of the other three products, each linking to its page -->
+      <section class="panel pr pp-more" data-tone="surface" aria-labelledby="more-title">
+        <header class="pr-head">
+          <p class="eyebrow" data-reveal><span data-i18n="products.eyebrow">Продукція</span></p>
+          <h2 class="h2 pr-title" id="more-title" data-reveal data-i18n="pp.other">Інша продукція</h2>
+        </header>
+        <ul class="pcards">
+          <li class="pcard" data-reveal>
+            <a class="pcard__link" href="sunflower-oil.html">
+              <figure class="pcard__media">
+                <picture>
+                  <source type="image/webp" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="../assets/img/sunflower-oil-800.webp 800w, ../assets/img/sunflower-oil-1400.webp 1400w, ../assets/img/sunflower-oil-2000.webp 2000w">
+                  <img src="../assets/img/sunflower-oil-800.jpg" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="../assets/img/sunflower-oil-800.jpg 800w, ../assets/img/sunflower-oil-1400.jpg 1400w, ../assets/img/sunflower-oil-2000.jpg 2000w" alt="Пляшка і скляна мисочка золотистої соняшникової олії, кошик соняшника та насіння на світло-зеленому тлі" data-i18n-attr="alt:alt.sunflowerOil" width="800" height="600" loading="lazy" decoding="async">
+                </picture>
+              </figure>
+              <p class="caption pcard__meta" data-i18n="products.c1.meta">Олія / подвійне пресування</p>
+              <h3 class="pcard__title" data-i18n="pp.p1.name">Соняшникова олія</h3>
+              <span class="pcard__more"><span data-i18n="pp.more">Детальніше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li class="pcard" data-reveal>
+            <a class="pcard__link" href="cake.html">
+              <figure class="pcard__media">
+                <picture>
+                  <source type="image/webp" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="../assets/img/product-cake-card-800.webp 800w, ../assets/img/product-cake-card-1400.webp 1400w, ../assets/img/product-cake-card-2000.webp 2000w">
+                  <img src="../assets/img/product-cake-card-800.jpg" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="../assets/img/product-cake-card-800.jpg 800w, ../assets/img/product-cake-card-1400.jpg 1400w, ../assets/img/product-cake-card-2000.jpg 2000w" alt="Соняшникова макуха в керамічній мисці" data-i18n-attr="alt:alt.meal" width="800" height="400" loading="lazy" decoding="async">
+                </picture>
+              </figure>
+              <p class="caption pcard__meta" data-i18n="products.c2.meta">Макуха / для кормів тварин</p>
+              <h3 class="pcard__title" data-i18n="pp.p2.name">Макуха соняшникова, ріпакова</h3>
+              <span class="pcard__more"><span data-i18n="pp.more">Детальніше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li class="pcard" data-reveal>
+            <a class="pcard__link" href="briquettes.html">
+              <figure class="pcard__media">
+                <picture>
+                  <source type="image/webp" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="../assets/img/briquettes-card-800.webp 800w, ../assets/img/briquettes-card-1400.webp 1400w, ../assets/img/briquettes-card-2000.webp 2000w">
+                  <img src="../assets/img/briquettes-card-800.jpg" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" srcset="../assets/img/briquettes-card-800.jpg 800w, ../assets/img/briquettes-card-1400.jpg 1400w, ../assets/img/briquettes-card-2000.jpg 2000w" alt="Два майже чорні паливні брикети з дробленого лушпиння соняшнику та невелика купка лушпиння поруч" data-i18n-attr="alt:alt.briquettes" width="800" height="600" loading="lazy" decoding="async">
+                </picture>
+              </figure>
+              <p class="caption pcard__meta" data-i18n="products.c4.meta">Біопаливо / з&nbsp;лушпиння соняшника</p>
+              <h3 class="pcard__title" data-i18n="pp.p4.name">Брикети з&nbsp;лушпиння соняшника</h3>
+              <span class="pcard__more"><span data-i18n="pp.more">Детальніше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. CONTACTS + FOOTER (the same as on the home page) — the gold partnership call with its photo, contacts and footer -->
+      <section class="panel contacts" id="contacts" data-tone="surface" aria-labelledby="contacts-title">
+        <div class="contacts__cta" data-tone="gold">
+          <div class="contacts__photo" aria-hidden="true">
+            <picture>
+              <source type="image/webp" sizes="(min-width: 1024px) 50vw, 100vw" srcset="../assets/img/about-field-sunset-800.webp 800w, ../assets/img/about-field-sunset-1400.webp 1400w, ../assets/img/about-field-sunset-2400.webp 2400w">
+              <img src="../assets/img/about-field-sunset-1400.jpg" sizes="(min-width: 1024px) 50vw, 100vw" srcset="../assets/img/about-field-sunset-800.jpg 800w, ../assets/img/about-field-sunset-1400.jpg 1400w, ../assets/img/about-field-sunset-2400.jpg 2400w" alt="" width="1400" height="788" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="contacts__cta-inner photo-text">
+            <p class="eyebrow eyebrow--light" data-reveal><span data-i18n="contacts.eyebrow">Співпраця</span></p>
+            <h2 class="contacts__title" id="contacts-title" data-reveal data-i18n="contacts.title">Хочете стати нашим партнером?</h2>
+            <a class="btn" href="../contacts.html#form" data-reveal>
+              <span data-i18n="contacts.cta">Написати нам</span>
+              <span class="btn__box" aria-hidden="true"><svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contacts__side">
+          <dl class="contact-rows">
+            <div class="contact-row" data-reveal><dt data-i18n="contacts.address">Адреса</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB.+%D0%A1%D0%B8%D0%BC%D0%BE%D0%BD%D0%B0+%D0%9F%D0%B5%D1%82%D0%BB%D1%8E%D1%80%D0%B8%2C+5%2C+%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener" data-i18n="contacts.addressValue">Київ, вулиця Симона&nbsp;Петлюри,&nbsp;5</a></dd></div>
+            <div class="contact-row" data-reveal><dt data-i18n="contacts.phone">Телефон</dt><dd class="contact-row__phones"><a href="tel:+380504400089">+38&nbsp;050&nbsp;440&nbsp;00&nbsp;89</a></dd></div>
+            <div class="contact-row" data-reveal><dt>E-mail</dt><dd><a href="mailto:office@oliyatorg.ua">office@oliyatorg.ua</a></dd></div>
+            <div class="contact-row" data-reveal><dt data-i18n="contacts.eyebrow">Співпраця</dt><dd><a class="contact-row__cta" href="../contacts.html#form"><span data-i18n="contacts.partner">Стати партнером</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></dd></div>
+          </dl>
+
+          <footer class="foot" data-reveal>
+            <a class="foot__logo" href="../" aria-label="Оліяторг — на головну" data-i18n-attr="aria-label:ui.home">
+              <picture>
+                <source type="image/webp" srcset="../assets/brand/logo-80.webp 1x, ../assets/brand/logo-160.webp 2x">
+                <img src="../assets/brand/logo-80.png" srcset="../assets/brand/logo-80.png 1x, ../assets/brand/logo-160.png 2x" alt="Оліяторг" data-i18n-attr="alt:ui.logo" width="80" height="80" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <ul class="foot__nav">
+              <li><a href="../" data-i18n="nav.home">Головна</a></li>
+              <li><a href="../products.html" data-i18n="nav.products">Продукція</a></li>
+              <li><a href="../production.html" data-i18n="nav.production">Виробництво</a></li>
+              <li><a href="../certificates.html" data-i18n="nav.certificates">Сертифікати</a></li>
+              <li><a href="../contacts.html" data-i18n="nav.contacts">Контакти</a></li>
+            </ul>
+            <div class="lang" role="group" aria-label="Мова сайту" data-i18n-attr="aria-label:ui.lang">
+              <button type="button" class="lang__btn" data-lang="uk" aria-pressed="true">UA</button>
+              <span class="lang__sep" aria-hidden="true">/</span>
+              <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <p class="foot__copy">© <span data-year>2026</span> <span data-i18n="footer.copy">Оліяторг. Усі права захищено</span></p>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../assets/js/i18n.js?v=52"></script>
+  <!-- the fades are CSS transitions: no animation library -->
+  <script src="../assets/js/main.js?v=57"></script>
+</body>
+</html>

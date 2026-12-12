@@ -773,9 +773,9 @@
 
   /* ---------- "Request cooperation" links (products page) ----------
      Each links to the contacts page form with the product's name in the current language:
-     contacts.html?product=<name>#form (data-product: the i18n key of the name). */
+     contacts.html?product=<name>#form (data-product: the i18n key of the name; a product page in products/ keeps its ../). */
   const plain = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); };
-  const productLinks = () => $$('a[data-product]').forEach(a => { a.href = `contacts.html?product=${encodeURIComponent(plain(t(a.dataset.product)))}#form`; });
+  const productLinks = () => $$('a[data-product]').forEach(a => { a.href = `${a.getAttribute('href').split('contacts.html')[0]}contacts.html?product=${encodeURIComponent(plain(t(a.dataset.product)))}#form`; });
   productLinks();
   document.addEventListener('langchange', productLinks);
 
